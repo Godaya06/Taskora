@@ -213,7 +213,10 @@ function render(){
 }
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(me&&V[h]&&h!==view)go(h)});
 {const h=location.hash.slice(1);if(V[h])view=h}
-applyTheme();boot();
+applyTheme();boot();/* Spin Wheel: send members to the spin site */
+showSpin=function(){location.href='https://chezawin.top/spin/'};
+NAV.splice(2,0,['spinsite','🎡','Spin Wheel']);
+V.spinsite=function(){view='dashboard';history.replaceState(null,'','#dashboard');location.href='https://chezawin.top/spin/';return V.dashboard()};
 </script>
 </body>
 </html>
