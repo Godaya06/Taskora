@@ -137,10 +137,10 @@ body::before{background:var(--bgimg) center/cover no-repeat,var(--bg)}
 <div id="toast" role="status"></div>
 <script>
 const APP_VERSION='Version 29 Nov 2026 – wallets and spin site';
-const SPIN_URL='https://chezawin.top/spin/'; // every Spin button sends members here
+const SPIN_URL='https://taskora.chezawin.top/spin/'; // every Spin button sends members here
 const SUPPORT_EMAIL='taskora.help@gmail.com'; // change this to your real support email
 const WHATSAPP_NUMBER='254719791629'; // your WhatsApp number: country code first, no + and no spaces
-const SUPPORT_TEXT='taskoraadminhelp';// edit these so they match how you really work
+const SUPPORT_TEXT={ // edit these so they match how you really work
  wd1:'Withdrawals are usually processed within 3 hours.',
  wd2:'Withdrawal processing may take longer on weekends or public holidays.',
  admin:'The admin will be online on WhatsApp every day between 9am and 10pm. Messages are typically responded to within an hour. Kindly note the admin may take longer to respond on weekends or public holidays.'
@@ -345,7 +345,7 @@ async function init3D(){
 const fmtT=s=>Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function unlockAsk(id){
  const v=D.vids.find(x=>x.id==id);if(!v)return;
- if(me.payMode==='paybill')return paybillModal('Unlock this video',v.unlockFee,{purpose:'video',videoId:v.id},'The fee is proccesed. Once it is confirmed, the video unlocks on this page and you can open it from there.');
+ if(me.payMode==='paybill')return paybillModal('Unlock this video',v.unlockFee,{purpose:'video',videoId:v.id},'The fee is not refunded. Once it is confirmed, the video unlocks on this page and you can open it from there.');
  showOv(`<div class="card"><h2>Unlock this video?</h2><p style="line-height:1.7;margin-bottom:12px">You pay <b>${kes(v.unlockFee)}</b> from your M-Pesa. It is <b>not refunded</b>. After paying, YouTube opens. Watch the whole video, like it and leave a real comment, then come back and submit your comment. You earn <b>${kes(v.reward)}</b> once it is approved.</p><div class="f"><label>M-Pesa number<input id="vp" inputmode="tel" value="${esc(me.phone||'')}" placeholder="07xxxxxxxx"></label><button id="vpb" class="pay" onclick="payVideo(${v.id})">Pay ${kes(v.unlockFee)}</button><p id="vpm" style="line-height:1.6"></p><button class="btn" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Cancel</button></div></div>`);
 }
 async function payVideo(id){
