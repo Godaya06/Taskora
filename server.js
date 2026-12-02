@@ -47,7 +47,7 @@ async function init() {
     unlocked_at timestamptz default now(), submitted_at timestamptz, unique(user_id, video_id));
   create table if not exists payments(id serial primary key, user_id int references users(id), phone text, amount int, checkout_id text unique, receipt text, status text default 'Pending', note text, created_at timestamptz default now());
   create unique index if not exists payments_receipt_uq on payments(receipt) where receipt is not null;
-  alter table users add column if not exists activated boolean default true;
+  alter table users add column if not exists activated boolean default false;
   alter table users add column if not exists package text;
   alter table users add column if not exists package_until timestamptz;
   alter table payments add column if not exists purpose text default 'activation';
