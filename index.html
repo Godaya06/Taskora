@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taskora – Work Smart. Earn Globally.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%2316a34a'/%3E%3Cpath d='M13 14h22M24 14v8' stroke='white' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M15 29l7 7 12-14' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b2239">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0f1f2e;--mute:#64748b;--line:#e8edf3;--g:#16a34a;--g2:#22c55e;--navy:#0b2239;--gold:#f5b21b;--chip:#e9f8ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a141f;--card:#112233;--ink:#eaf1f8;--mute:#93a4b6;--line:#1e3349;--chip:#12382a}}
+:root[data-theme="dark"]{--bg:#0a141f;--card:#112233;--ink:#eaf1f8;--mute:#93a4b6;--line:#1e3349;--chip:#12382a}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+aside{width:236px;background:var(--navy);color:#cfe0ee;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;flex-shrink:0;overflow-y:auto}
+.logo{font-size:23px;font-weight:800;color:#fff;letter-spacing:.5px;padding:4px 10px 0}
+.logo i{color:var(--g2);font-style:normal}
+.tag{font-size:11px;padding:0 10px 16px;color:#9fb6c9}
+.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;background:none;color:#cfe0ee;text-align:left;width:100%;font-weight:500}
+.nav:hover{background:#ffffff14}
+.nav.on{background:var(--g);color:#fff;font-weight:700}
+.invite{margin-top:auto;border:1px solid #ffffff22;border-radius:14px;padding:16px;text-align:center;color:#fff;font-weight:700;background:#ffffff0d}
+.invite button{margin-top:10px;background:var(--g2);color:#04230f;border-radius:20px;padding:9px 14px;font-weight:700}
+main{flex:1;min-width:0;padding:16px 22px 28px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+#menu{display:none;background:var(--card);color:var(--ink);font-size:20px;padding:8px 12px;border-radius:10px}
+header input{flex:1;max-width:420px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.sp{flex:1}
+.bell{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.bell .bdg{position:absolute;top:-5px;right:-5px;background:#e11d48;color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;padding:0 5px;border-radius:10px;display:grid;place-items:center}
+.user{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#0b2239);color:#fff;display:grid;place-items:center;font-weight:800}
+.pro{font-size:11px;background:var(--chip);color:var(--g);padding:2px 8px;border-radius:10px;display:inline-block}
+.hero{border-radius:18px;padding:30px;color:#fff;background:linear-gradient(120deg,#052e2b,#0a4d3a 55%,#0f6b43);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.hero h1{font-size:clamp(28px,4vw,40px);font-weight:800}.hero h1 span{color:var(--g2)}
+.hero p{margin:8px 0 18px;font-size:18px;max-width:420px;font-weight:500}
+.btn{background:var(--g);color:#fff;padding:10px 20px;border-radius:22px;font-weight:700}
+.btn:hover{background:#15803d}.btn.sm{padding:8px 22px;border-radius:18px}
+.tier{background:#0b2239cc;border-radius:14px;padding:18px;min-width:250px}
+.tier b.gold{font-size:24px;color:var(--gold);display:block;margin:6px 0 10px}
+.bar{height:8px;background:#ffffff33;border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 16px}
+.card{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.stat{display:flex;gap:14px;align-items:center}
+.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.stat small{color:var(--mute);font-size:13px}.stat strong{display:block;font-size:24px;font-weight:800}
+.up{color:var(--g);font-size:12px;font-weight:600}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+h2{font-size:19px;font-weight:800;margin-bottom:10px}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row .t{flex:1;min-width:0}.row .t b{display:block}.row .t small{color:var(--mute)}
+.price{background:var(--chip);color:var(--g);font-weight:700;font-size:13px;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.thumb{width:54px;height:44px;border-radius:8px;background:var(--chip);display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ring div{width:96px;height:96px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:800;font-size:24px;line-height:1.1}
+.ring small{font-size:13px;font-weight:500;display:block}
+.copy{display:flex;gap:8px;margin-top:8px}
+.copy input,.f input,.f select,.f textarea{flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.act{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px;gap:10px}
+.pos{color:var(--g);font-weight:700}.neg{color:#e11d48;font-weight:700}
+.promo{border-radius:16px;padding:24px;color:#fff;background:linear-gradient(120deg,#052e2b,#0f6b43)}
+.promo h2{color:var(--g2);font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 8px;border-top:1px solid var(--line)}th{color:var(--mute);font-weight:600}
+.pill{padding:3px 10px;border-radius:10px;font-size:12px;font-weight:700;display:inline-block}
+.pill.p{background:#fff4d6;color:#a16207}.pill.a{background:var(--chip);color:var(--g)}.pill.r{background:#ffe4e6;color:#be123c}
+.f{display:grid;gap:12px;max-width:420px}.f label{font-size:13px;color:var(--mute);font-weight:600;display:grid;gap:5px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);background:#0b2239;color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:100}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.scrim{display:none}
+@media(max-width:1100px){.grid5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:980px){.grid4{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:820px){
+aside{position:fixed;left:0;top:0;z-index:30;transform:translateX(-100%);transition:.25s;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+body.open aside{transform:none}body.open .scrim{display:block;position:fixed;inset:0;background:#0007;z-index:20}
+#menu{display:block}.uname{display:none}main{padding:12px}header input{min-width:0}.hero{padding:22px}.tier{width:100%}
+.wide{overflow-x:auto}}
+@media(max-width:560px){.grid4,.grid5{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.auth{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;background:rgba(11,34,57,.94);overflow-y:auto}.auth .card{width:100%;max-width:440px;margin:auto}
+.stage{height:320px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#16405f,#0b2239 70%);cursor:grab;touch-action:pan-y;overflow:hidden}.stage:active{cursor:grabbing}
+.ptitle{font-size:24px;font-weight:800}.crumb{color:var(--mute);font-size:15px;margin-top:6px}.crumb a{color:var(--g);text-decoration:none}
+.sh{font-size:17px;font-weight:700;margin-bottom:4px}
+.inf{display:flex;gap:12px;margin:12px 0}.inf .i{flex:0 0 22px;height:22px;border-radius:50%;background:#fbbf24;color:#1a1a1a;font-weight:800;font-size:13px;display:grid;place-items:center;font-family:Georgia,serif;margin-top:2px}.inf p{color:var(--mute);line-height:1.7}
+.gbtn{display:inline-block;margin-top:14px;padding:13px 22px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(90deg,#1e90ff,#b01cf0)}
+.feebox{background:var(--bg);border-radius:14px;padding:16px;margin:14px 0}
+.pay{width:100%;padding:15px;border-radius:12px;color:#fff;font-weight:600;font-size:17px;background:linear-gradient(90deg,#0ea5e9,#c026d3)}.pay:disabled{opacity:.6}
+.f input:focus{outline:none;border-color:#4f6ef7}
+.banner-warn{background:linear-gradient(90deg,#fef3c7,#fde68a);color:#78350f;border:1px solid #f59e0b;border-radius:14px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+details.faq{border-top:1px solid var(--line);padding:13px 0}
+details.faq:first-of-type{border-top:0}
+details.faq summary{font-weight:700;cursor:pointer;line-height:1.5}
+details.faq p{color:var(--mute);margin-top:8px;line-height:1.7;font-size:14px}
+
+/* ---- brand and page background ---- */
+.brand{display:flex;align-items:center;gap:11px;padding:2px 6px}
+.brand .mark{flex-shrink:0;filter:drop-shadow(0 4px 10px rgba(22,163,74,.35))}
+.hlogo{display:none}
+:root{--glow1:rgba(34,197,94,.16);--glow2:rgba(59,130,246,.13);--dot:rgba(15,31,46,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glow1:rgba(34,197,94,.16);--glow2:rgba(56,189,248,.10);--dot:rgba(255,255,255,.05)}}
+:root[data-theme="dark"]{--glow1:rgba(34,197,94,.16);--glow2:rgba(56,189,248,.10);--dot:rgba(255,255,255,.05)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(700px 420px at 92% -8%,var(--glow1),transparent 70%),radial-gradient(620px 460px at -6% 108%,var(--glow2),transparent 70%),radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/26px 26px,var(--bg)}
+.auth{background:radial-gradient(640px 420px at 85% 0%,rgba(34,197,94,.30),transparent 70%),radial-gradient(560px 420px at 0% 100%,rgba(59,130,246,.22),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.3px) 0 0/26px 26px,linear-gradient(145deg,#06202f,#0b2239 55%,#0b3b33)}
+@media(max-width:820px){.hlogo{display:block;line-height:0}}
+
+:root{--bgl:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201600%201000'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Cdefs%3E%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23f6f9fc'/%3E%3Cstop%20offset='.55'%20stop-color='%23eef5fb'/%3E%3Cstop%20offset='1'%20stop-color='%23e6f6ee'/%3E%3C/linearGradient%3E%3CradialGradient%20id='g1'%20cx='.85'%20cy='.05'%20r='.55'%3E%3Cstop%20offset='0'%20stop-color='%2322c55e'%20stop-opacity='0.22'/%3E%3Cstop%20offset='1'%20stop-color='%2322c55e'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient%20id='g2'%20cx='.05'%20cy='.95'%20r='.5'%3E%3Cstop%20offset='0'%20stop-color='%233b82f6'%20stop-opacity='0.16'/%3E%3Cstop%20offset='1'%20stop-color='%233b82f6'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern%20id='d'%20width='34'%20height='34'%20patternUnits='userSpaceOnUse'%3E%3Ccircle%20cx='2'%20cy='2'%20r='1.6'%20fill='%230f1f2e'%20fill-opacity='0.08'/%3E%3C/pattern%3E%3ClinearGradient%20id='l'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='%2316a34a'%20stop-opacity='0'/%3E%3Cstop%20offset='.5'%20stop-color='%2316a34a'%20stop-opacity='0.35'/%3E%3Cstop%20offset='1'%20stop-color='%2316a34a'%20stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23b)'/%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23g1)'/%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23g2)'/%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23d)'/%3E%3C/svg%3E");--bgd:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201600%201000'%20preserveAspectRatio='xMidYMid%20slice'%3E%3Cdefs%3E%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%2306131e'/%3E%3Cstop%20offset='.55'%20stop-color='%230b2239'/%3E%3Cstop%20offset='1'%20stop-color='%230b3b33'/%3E%3C/linearGradient%3E%3CradialGradient%20id='g1'%20cx='.85'%20cy='.05'%20r='.55'%3E%3Cstop%20offset='0'%20stop-color='%2322c55e'%20stop-opacity='0.38'/%3E%3Cstop%20offset='1'%20stop-color='%2322c55e'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient%20id='g2'%20cx='.05'%20cy='.95'%20r='.5'%3E%3Cstop%20offset='0'%20stop-color='%2338bdf8'%20stop-opacity='0.26'/%3E%3Cstop%20offset='1'%20stop-color='%2338bdf8'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern%20id='d'%20width='34'%20height='34'%20patternUnits='userSpaceOnUse'%3E%3Ccircle%20cx='2'%20cy='2'%20r='1.6'%20fill='%23ffffff'%20fill-opacity='0.07'/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23b)'/%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23g1)'/%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23g2)'/%3E%3Crect%20width='1600'%20height='1000'%20fill='url(%23d)'/%3E%3C/svg%3E");--bgimg:var(--bgl)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bgimg:var(--bgd)}}
+:root[data-theme="dark"]{--bgimg:var(--bgd)}
+body::before{background:var(--bgimg) center/cover no-repeat,var(--bg)}
+.auth{background:var(--bgd) center/cover no-repeat,#0b2239}
+.card{background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--ink);font-weight:600;display:grid;gap:10px}.tile:hover{border-color:var(--g)}
+.ti{width:46px;height:46px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:22px}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.pbar{position:relative;height:12px;background:var(--line);border-radius:8px;margin-top:8px}.pbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#22c55e,#0ea5e9)}.pbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fbbf24;text-decoration:none}
+.wlist{border:1px solid var(--line);border-radius:14px;overflow:hidden}.wrow{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-top:1px solid var(--line);cursor:pointer}.wrow:first-child{border-top:0}.wrow.lk{opacity:.55;cursor:not-allowed}.wrow input{width:20px;height:20px}
+.boot{display:grid;place-items:center;padding:60px 0}.boot i{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--g);animation:bs .8s linear infinite}@keyframes bs{to{transform:rotate(360deg)}}
+.legal h3{font-size:15px;font-weight:800;margin:16px 0 4px}.legal p,.legal li{color:var(--mute);line-height:1.7;font-size:14px}.legal ul{margin:4px 0 0 18px}.legal{max-height:60vh;overflow-y:auto;margin:10px 0 14px;padding-right:6px}.lnk{color:var(--g);cursor:pointer;text-decoration:underline}
+/* ===== Taskora design pass: flat hairline surfaces, tactile buttons, ledger-style money figures =====
+   Tokens: ink #0d1f2d, navy #0b2239, green #12853f, gold #e8a317 (money and rewards), paper #eef2f0. Display face: Bricolage Grotesque. */
+:root{--font-d:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;--bg:#eef2f0;--card:#fff;--ink:#0d1f2d;--mute:#566878;--line:#dce4df;--g:#12853f;--g2:#1fb35a;--gold:#e8a317;--chip:#e2f4ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08131d;--card:#0f2030;--ink:#e9f0f6;--mute:#8fa4b6;--line:#1c3347;--chip:#11382a}}
+:root[data-theme="dark"]{--bg:#08131d;--card:#0f2030;--ink:#e9f0f6;--mute:#8fa4b6;--line:#1c3347;--chip:#11382a}
+body{font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{opacity:.5}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent}
+::selection{background:color-mix(in srgb,var(--g2) 35%,transparent)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--g2) 60%,transparent);outline-offset:2px}
+h1,h2,.logo,.ptitle{font-family:var(--font-d)}
+h2{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+td,th,.price,.pos,.neg,.act b,.stat strong,.feebox div{font-variant-numeric:tabular-nums lining-nums}
+/* surfaces */
+.card{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);border-radius:18px;box-shadow:none}
+.auth .card{box-shadow:0 28px 70px rgba(0,0,0,.4);border-color:transparent}
+.card .card{border-radius:14px}
+/* header and sidebar */
+header{position:sticky;top:0;z-index:15;margin:-16px -22px 16px;padding:12px 22px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header input{min-height:46px;border-radius:12px;font-size:16px;padding:10px 12px;min-width:0}
+#bell{border:1px solid var(--line)!important;min-width:44px;min-height:44px}
+aside{border-right:1px solid #14324d}
+.nav{min-height:44px;border-radius:10px;font-weight:600;color:#c3d4e3;position:relative;transition:background .15s}
+.nav:hover{background:rgba(255,255,255,.07)}
+.nav.on{background:rgba(255,255,255,.09);color:#fff;font-weight:700}
+.nav.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--g2)}
+.invite{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);border-radius:16px}
+.invite button{background:var(--gold);color:#2b1d00;min-height:40px}
+.av{background:var(--navy);box-shadow:inset 0 0 0 2px var(--g2)}
+/* hero: ledger lines, one calm block */
+.hero,.promo{background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.055) 31px 32px),var(--navy);border:1px solid #17375a;border-radius:18px}
+.hero h1{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.hero h1 span,.promo h2{color:inherit}
+.hero p{font-weight:500;line-height:1.55;max-width:440px}
+.tier{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.tier b.gold{font-family:var(--font-d);font-size:26px;letter-spacing:-.01em}
+.bar i,.pbar i{background:var(--gold)}.pbar i{background:var(--g2)}
+/* money figures */
+.stat strong{font-family:var(--font-d);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.stat small{font-size:13px;color:var(--mute)}
+.stat strong{white-space:nowrap}.grid4 .stat:first-child strong{font-size:27px}
+.ic{width:48px;height:48px;border-radius:14px}
+.feebox{border:1px solid var(--line);background:color-mix(in srgb,var(--chip) 55%,var(--card))}
+.feebox div{font-family:var(--font-d);letter-spacing:-.02em}
+/* buttons */
+.btn,.pay,.gbtn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:700;background:var(--g);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2);transition:transform .08s,filter .15s}
+.btn{padding:10px 20px}.btn.sm{min-height:36px;padding:6px 16px;border-radius:10px}
+.btn:hover,.pay:hover,.gbtn:hover{background:var(--g);filter:brightness(1.08)}
+.btn:active,.pay:active{transform:translateY(1px);box-shadow:none}
+.pay{width:100%;min-height:52px;border-radius:14px;font-size:16px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.gbtn{padding:12px 22px;text-decoration:none}
+button:disabled{opacity:.55;cursor:not-allowed;filter:none}
+/* forms */
+.f input,.f select,.f textarea,.copy input,.copy select{min-height:46px;border-radius:12px;font-size:16px;background:var(--card)}
+.f textarea{min-height:92px}
+.f input:focus,.f select:focus,.f textarea:focus,header input:focus{outline:3px solid color-mix(in srgb,var(--g2) 45%,transparent);outline-offset:0;border-color:var(--g)}
+.f label{font-weight:600;font-size:13px}
+.f input[type=checkbox]{min-height:0;accent-color:var(--g)}
+/* lists, tiles, tables, pills */
+.tile{border-radius:16px;min-height:96px;align-content:space-between;transition:border-color .15s,transform .08s}
+.tile:active{transform:scale(.98)}.ti{border-radius:12px}
+.row{padding:14px 0}.thumb{width:52px;height:52px;border-radius:12px}
+.price{font-weight:800;border-radius:8px}
+.act{padding:12px 0;font-size:14px}
+table{font-size:14px}th{font-size:12px;font-weight:700;color:var(--mute)}td{padding:12px 8px}
+tr:hover td{background:color-mix(in srgb,var(--chip) 35%,transparent)}
+.pill{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.wlist,.wrow{border-color:var(--line)}.wlist{border-radius:14px}
+.faq summary{min-height:44px;display:flex;align-items:center}
+#toast{border-radius:14px;background:var(--navy);box-shadow:0 14px 34px rgba(0,0,0,.32);font-weight:600;max-width:calc(100vw - 32px)}
+.legal{scrollbar-gutter:stable}
+@media(max-width:820px){header{margin:-12px -12px 12px;padding:10px 12px}main{padding:12px 12px 32px}}
+input[type=radio]{accent-color:var(--g)}
+@media(max-width:480px){
+ .hlogo{display:none}
+ .grid4{grid-template-columns:1fr 1fr;gap:10px}
+ .grid4 .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
+ .grid4 .stat strong{font-size:22px}.grid4 .stat:first-child strong{font-size:24px}
+ .hero{padding:20px}.card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><svg class="mark" width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#tkg)"/><path d="M13 14h22M24 14v8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 29l7 7 12-14" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><div class="logo" style="padding:0">TASKORA</div><div class="tag" style="padding:0">Work Smart. Earn Globally.</div></div></div><div style="height:14px"></div>
+  <div id="nav"></div>
+  <div class="invite">🎁<br>Invite Friends<br>Earn More!<br><button onclick="go('referrals')">Get your link</button></div>
+  <div class="tag" style="padding:14px 6px 0">Version 1.1.0<br><a class="lnk" onclick="showLegal('terms')">Terms</a> · <a class="lnk" onclick="showLegal('privacy')">Privacy</a></div>
+</aside>
+<div class="scrim" onclick="document.body.classList.remove('open')"></div>
+<main>
+  <header>
+    <button id="menu" aria-label="Open menu" onclick="document.body.classList.toggle('open')">☰</button><span class="hlogo"><svg class="mark" width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#tkg)"/><path d="M13 14h22M24 14v8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 29l7 7 12-14" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+    <input id="q" type="search" placeholder="Search tasks…" oninput="if(view!=='tasks')view='tasks';render()">
+    <div class="sp"></div>
+    <button class="bell" id="bellBtn" aria-label="Notifications" onclick="openNotifications()">🔔<span class="bdg" id="bellBdg" style="display:none">0</span></button>
+    <div class="user" id="usr"></div>
+  </header>
+  <div id="banners"></div>
+  <section id="app"><div class="boot" role="status" aria-label="Loading"><i></i></div></section>
+</main>
+<div id="ov" class="auth"></div>
+<div id="toast" role="status"></div>
+<script>
+const APP_VERSION='Version 02 Dec 2026 – full member & admin suite';
+const SPIN_URL='https://chezawin.top/spin';
+const SUPPORT_EMAIL='taskora.help@gmail.com';
+const WHATSAPP_NUMBER='254719791629';
+const SUPPORT_TEXT={
+ wd1:'Withdrawals are usually processed within 3 hours.',
+ wd2:'Withdrawal processing may take longer on weekends or public holidays.',
+ admin:'The admin will be online on WhatsApp every day between 9am and 10pm. Messages are typically responded to within an hour. Kindly note the admin may take longer to respond on weekends or public holidays.'
+};
+const NAV=[
+ ['dashboard','🏠','Dashboard'],
+ ['tasks','📋','Find Tasks'],
+ ['forex','📈','Forex Trading'],
+ ['ai','🤖','AI Training'],
+ ['hotel','🏨','Hotel Reviews'],
+ ['videos','▶️','YouTube Views'],
+ ['surveys','📊','Surveys'],
+ ['wheel','🎡','Lucky Wheel'],
+ ['subs','📝','My Submissions'],
+ ['wallet','👛','My Wallet'],
+ ['withdraw','⬆️','Withdrawals'],
+ ['proofs','🧾','Payment Proof'],
+ ['referrals','👥','Refer & Earn'],
+ ['membership','👑','Membership'],
+ ['premium','🚀','Boost'],
+ ['learn','📘','Learning Hub'],
+ ['faq','❓','FAQ'],
+ ['support','🎧','Help & Support'],
+ ['settings','⚙️','Settings']
+];
+let T=null,me=null,view='dashboard',D={
+ tasks:[],subs:[],tx:[],wd:[],payouts:[],notifs:[],lb:{prize:100,leaders:[],lastWinner:null},
+ aStats:{members:0,activations:0,moneyIn:0,pendingOwed:0,withdrawalsPaid:0,flaggedAccounts:0},
+ aAudit:[],aFraud:{byIp:[],byDev:[]},aSearch:[],aMember:null,
+ aSubs:[],aWd:[],vids:[],aClaims:[],aUsers:[],aSv:[],aTasks:[],aMp:[],
+ sv:{package:null,surveys:[],packages:[],daily:0,used:0,days:30}
+};
+try{T=localStorage.getItem('tk')}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kes=n=>'KES '+Number(n).toLocaleString('en-KE');
+const ago=d=>{const m=Math.floor((Date.now()-new Date(d))/60000);return m<1?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
+const pc=s=>s==='Approved'||s==='Paid'?'a':s==='Rejected'?'r':'p';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+function showOv(h){$('ov').innerHTML=h;$('ov').style.display='grid'}
+function hideOv(){clearInterval(pollP);$('ov').style.display='none';$('ov').innerHTML=''}
+function applyTheme(){let t='auto';try{t=localStorage.getItem('tk-theme')||'auto'}catch(e){}document.documentElement.dataset.theme=t==='auto'?'':t}
+
+function getDeviceId(){
+ try{
+  let d=localStorage.getItem('tk-dev');
+  if(!d){d='d_'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('tk-dev',d)}
+  return d;
+ }catch(e){return ''}
+}
+
+async function api(path,opt={}){try{return await api0(path,opt)}catch(e){throw e instanceof TypeError?new Error('No connection to the server. Check your internet and try again.'):e}}
+async function api0(path,opt={}){
+ const dev=getDeviceId();
+ const r=await fetch('/api'+path,{
+  method:opt.method||(opt.body?'POST':'GET'),
+  headers:{'Content-Type':'application/json',...(T?{Authorization:'Bearer '+T}:{}),...(dev?{'X-Device-Id':dev}:{})},
+  body:opt.body?JSON.stringify(opt.body):undefined
+ });
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401&&T&&!path.startsWith('/auth'))logout();
+ if(!r.ok)throw new Error(j.error||(r.status>=500?'The server is starting up or unavailable. Wait a minute and try again.':'Something went wrong'));
+ return j;
+}
+function logout(){T=null;me=null;try{localStorage.removeItem('tk')}catch(e){}showAuth('login')}
+
+function showAuth(mode){
+ const reg=mode==='register',ref=new URLSearchParams(location.search).get('ref')||'';
+ showOv(`<div class="card"><div class="brand" style="margin-bottom:16px"><svg class="mark" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#tkg)"/><path d="M13 14h22M24 14v8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 29l7 7 12-14" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><div class="logo" style="color:var(--ink);padding:0">TASKORA</div><div style="color:var(--mute);font-size:12px">Work smart. Earn globally.</div></div></div><h2>${reg?'Create your account':'Welcome back'}</h2><div class="f">
+ ${reg?'<label>Full name<input id="a_name" autocomplete="name"></label><label>Phone number (we send you a code)<input id="a_phone" inputmode="tel" placeholder="0712 345 678"></label>':''}
+ <label>Username${reg?' (3–20 letters, numbers or _)':''}<input id="a_user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="${reg?20:60}"></label>
+ <label>Password${reg?' (8+ characters)':''}<input id="a_pw" type="password" autocomplete="${reg?'new-password':'current-password'}"></label>
+ ${reg?`<label>Referral code (optional)<input id="a_ref" value="${esc(ref)}"></label><label style="display:flex;gap:10px;align-items:flex-start;line-height:1.5"><input id="a_terms" type="checkbox" style="width:20px;height:20px;flex:none;margin-top:1px"><span>I have read and agree to the <a class="lnk" onclick="showLegal('terms')">Terms of Service</a> and <a class="lnk" onclick="showLegal('privacy')">Privacy Policy</a>.</span></label>`:''}
+ <p id="aerr" style="color:#e11d48;line-height:1.5"></p><button class="btn" onclick="authGo('${mode}')">${reg?'Sign up':'Log in'}</button></div>${reg?'':'<p style="margin-top:12px;font-size:14px"><a href="#" style="color:var(--g)" onclick="showForgot();return false">Forgot password?</a></p>'}
+ <p style="margin-top:14px;font-size:14px;color:var(--mute)">${reg?'Already have an account?':'New here?'} <a href="#" style="color:var(--g);font-weight:700" onclick="showAuth('${reg?'login':'register'}');return false">${reg?'Log in':'Create account'}</a></p></div>`);
+}
+async function authGo(mode){
+ const b={username:$('a_user').value.trim().toLowerCase(),password:$('a_pw').value};
+ if(mode==='register'&&!/^[a-z0-9_]{3,20}$/.test(b.username)){const x=$('aerr');if(x)x.textContent='Username must be 3 to 20 letters, numbers or _ with no spaces.';return}
+ if(mode==='register'){b.name=$('a_name').value;b.phone=$('a_phone').value;b.ref=$('a_ref').value.trim();if(!$('a_terms').checked){const x=$('aerr');if(x)x.textContent='Please accept the Terms and Privacy Policy to continue.';return toast('Please accept the Terms and Privacy Policy')}b.terms=true}
+ try{const r=await api('/auth/'+mode,{body:b});T=r.token;try{localStorage.setItem('tk',T)}catch(e){}await boot();if(mode==='register'&&r.otpSent===false&&me&&me.verified===false)toast('We couldn’t send the code. Tap Resend code.')}catch(e){const x=$('aerr');if(x)x.textContent=e.message;toast(e.message)}
+}
+async function loadAdmin(){
+ [D.aStats,D.aAudit,D.aFraud,D.aSubs,D.aWd,D.aClaims,D.aUsers,D.aSv,D.aTasks,D.aMp,D.aStaff,D.aMl,D.aCf]=await Promise.all([
+  api('/admin/stats'),api('/admin/audit'),api('/admin/fraud-clusters'),
+  api('/admin/submissions'),api('/admin/withdrawals'),api('/admin/claims'),
+  api('/admin/users'),api('/admin/survey-responses'),api('/admin/tasks'),api('/admin/manual-payments'),api('/admin/staff'),api('/admin/members-list?status='+(D.mlStatus||'all')+'&q='+encodeURIComponent(D.mlQ||'')),api('/admin/cashflow?days='+(D.cfDays||'30'))
+ ]);
+}
+async function refresh(){
+ me=await api('/me');
+ D.payouts=await api('/public/payouts').catch(()=>D.payouts);
+ if(!me.activated&&!me.isAdmin){D.tasks=[];D.subs=[];D.tx=[];D.wd=[];D.vids=[];return}
+ const [t,s,x,w,vd,sv,lb]=await Promise.all([
+  api('/tasks'),api('/submissions'),api('/transactions'),api('/withdrawals'),api('/videos'),
+  api('/surveys').catch(()=>D.sv),api('/leaderboard').catch(()=>D.lb)
+ ]);
+ D.tasks=t;D.subs=s;D.tx=x;D.wd=w;D.vids=vd;D.sv=sv;D.lb=lb;
+ if(me.isAdmin&&view==='admin')await loadAdmin();
+ else if(me.isStaff&&view==='review')await loadReview();
+}
+async function boot(){
+ if(!T)return showAuth(new URLSearchParams(location.search).get('ref')?'register':'login');
+ try{await refresh()}catch(e){showAuth('login');const x=$('aerr');if(x)x.textContent='Couldn’t load your account: '+e.message;return}
+ if(!me)return showAuth('login');
+ hideOv();render();scrollTo(0,0);gate();
+ {const p=new URLSearchParams(location.search).get('spin');if(p){history.replaceState(null,'',location.pathname+location.hash);toast(/^\d+$/.test(p)?'🎉 You won KES '+p+'! It was added to your Main wallet.':'No free spin to claim.')}}
+}
+function go(v){view=v;document.body.classList.remove('open');location.hash=v;render();scrollTo(0,0);refresh().then(render).catch(()=>{})}
+
+// ---------- Notifications modal ----------
+async function openNotifications(){
+ try{
+  D.notifs=await api('/notifications');
+  const list=D.notifs.length?D.notifs.map(n=>{
+   const ic=n.type==='task'?'✅':n.type==='withdrawal'?'💸':'💳';
+   return `<div class="row" style="align-items:flex-start"><div class="thumb">${ic}</div><div class="t"><b>${esc(n.title)} ${n.is_read?'':'<span class="pill a">New</span>'}</b><small style="display:block;line-height:1.5;margin-top:2px">${esc(n.body||'')}</small><small style="color:var(--mute);font-size:11px">${ago(n.created_at)}</small></div></div>`;
+  }).join(''):'<p style="color:var(--mute);padding:12px 0">No notifications yet. You will see alerts here when tasks are approved, withdrawals are paid, or payments are confirmed.</p>';
+  showOv(`<div class="card" style="max-width:500px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">🔔 Notifications</h2><button class="btn sm" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Close</button></div><div style="max-height:60vh;overflow-y:auto">${list}</div></div>`);
+  if(me.unreadNotifications>0){await api('/notifications/read',{method:'POST'});me.unreadNotifications=0;updateBell()}
+ }catch(e){toast(e.message)}
+}
+function updateBell(){
+ const b=$('bellBdg');if(!b)return;
+ const n=me?me.unreadNotifications||0:0;
+ b.textContent=n>9?'9+':n;b.style.display=n>0?'grid':'none';
+}
+
+// ---------- Daily check-in ----------
+async function doCheckin(){
+ try{
+  const r=await api('/checkin',{method:'POST'});
+  toast(r.day7Bonus?`🎉 Day ${r.streak} streak! You earned ${kes(r.reward)} (includes Day 7 bonus)!`:`✅ Checked in! +${kes(r.reward)} added to Main wallet (Day ${r.streak} streak)`);
+  await refresh();render();
+ }catch(e){toast(e.message)}
+}
+
+// ---------- Change password ----------
+async function changePassword(){
+ const cur=$('cp_cur').value,nxt=$('cp_new').value,cnf=$('cp_cnf').value;
+ if(nxt!==cnf)return toast('New passwords do not match');
+ try{
+  await api('/auth/change-password',{body:{currentPassword:cur,newPassword:nxt}});
+  $('cp_cur').value='';$('cp_new').value='';$('cp_cnf').value='';
+  toast('Password updated ✓');
+ }catch(e){toast(e.message)}
+}
+
+function startTask(id){
+ const k=D.tasks.find(x=>x.id==id);if(!k)return;
+ showOv(`<div class="card"><h2>${esc(k.title)}</h2><p style="color:var(--mute);margin-bottom:12px">${esc(k.description)}</p><div class="f"><label>Your answer / feedback<textarea id="ans" rows="5" placeholder="Write at least 10 characters"></textarea></label><button class="btn" onclick="submitTask(${k.id})">Submit for ${kes(k.reward)}</button><button class="btn" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Cancel</button></div></div>`);
+}
+async function submitTask(id){
+ const a=$('ans').value.trim();if(a.length<10)return toast('Write at least 10 characters');
+ try{await api('/tasks/'+id+'/submit',{body:{answer:a}});hideOv();toast('Submitted – under review');await refresh();render()}catch(e){toast(e.message)}
+}
+async function withdraw(){
+ try{await api('/withdrawals',{body:{amount:$('wa').value,phone:$('wp').value,wallet:(document.querySelector('input[name=wal]:checked')||{}).value||'main'}});toast('Withdrawal requested');await refresh();render()}catch(e){toast(e.message)}
+}
+function copyLink(){const l=me.link;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Link copied'),()=>{const i=$('rl');if(i){i.select();document.execCommand('copy')}toast('Link copied')})}
+async function adm(path){try{await api('/admin/'+path,{method:'POST'});await refresh();render();toast('Done')}catch(e){toast(e.message)}}
+async function addTask(){
+ try{await api('/admin/tasks',{body:{title:$('nt').value,description:$('nd').value,reward:+$('nr').value,minutes:+$('nm').value||10,icon:$('ni').value.trim()||'📋',category:$('nc').value,boostOnly:$('nb').checked}});toast('Task added');await refresh();render()}catch(e){toast(e.message)}
+}
+
+// ---------- Admin member search & actions ----------
+const membersCard=()=>{const M=D.aMl||{rows:[],counts:{},total:0},C=M.counts||{},cur=D.mlStatus||'all';
+ const tab=(k,l)=>`<button class="btn sm" style="${cur===k?'':'background:var(--line);color:var(--ink)'}" onclick="mlSet('${k}')">${l} (${C[k]||0})</button>`;
+ return `<div class="card" style="margin-bottom:14px"><h2>👥 All members</h2>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${tab('all','All')}${tab('active','Activated')}${tab('inactive','Not activated')}<button class="btn sm" style="background:var(--navy)" onclick="mlExport()">⬇ Export CSV</button></div>
+ <div class="copy"><input id="ml_q" value="${esc(D.mlQ||'')}" placeholder="Filter by name, username or phone" onkeydown="if(event.key==='Enter')mlSearch()"><button class="btn sm" onclick="mlSearch()">Filter</button></div>
+ ${M.rows.length?`<div class="wide" style="margin-top:10px"><table><tr><th>#</th><th>Member</th><th>Phone</th><th>Status</th><th>Joined</th><th>Wallets</th><th>Refs</th></tr>${M.rows.map((u,i)=>`<tr><td>${i+1}</td><td><b>${esc(u.name)}</b><br><small>@${esc(u.username||'')}</small></td><td>${esc(u.phone||'')}</td><td><span class="pill ${u.suspended?'r':u.activated?'a':'p'}">${u.suspended?'Suspended':u.activated?'Activated':'Not activated'}</span></td><td>${new Date(u.created_at).toLocaleDateString('en-KE')}<br><small>${ago(u.created_at)}</small></td><td>${kes(u.wallets)}</td><td>${u.refs}</td></tr>`).join('')}</table></div>`:empty('No members match.')}
+ ${M.rows.length<M.total?`<button class="btn sm" style="margin-top:10px" onclick="mlMore()">Show more (${M.rows.length} of ${M.total})</button>`:`<p style="color:var(--mute);font-size:13px;margin-top:8px">Showing ${M.total} member${M.total===1?'':'s'}.</p>`}</div>`};
+const cashCard=()=>{const C=D.aCf;if(!C)return '';const cur=D.cfDays||'30',lab={activation:'Activation fees',package:'Survey packages',video:'Video unlocks',boost:'Boost',game:'Lucky Wheel stakes'};
+ const per=(k,l)=>`<button class="btn sm" style="${cur===k?'':'background:var(--line);color:var(--ink)'}" onclick="cfSet('${k}')">${l}</button>`;
+ const box=(i,l,v,c)=>`<div class="card stat"><div class="ic" style="background:var(--chip)">${i}</div><div><small>${l}</small><strong style="font-size:19px"${c?` class="${c}"`:''}>${v}</strong></div></div>`;
+ return `<div class="card" style="margin-bottom:14px"><h2>💵 Cash flow</h2>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${per('7','7 days')}${per('30','30 days')}${per('90','90 days')}${per('0','All time')}</div>
+ <div class="grid4" style="margin:12px 0">${box('⬇️','Cash in (member payments)',kes(C.moneyIn))}${box('⬆️','Paid out ('+C.withdrawalsPaid+' withdrawals)',kes(C.moneyOut))}${box('📈','Net cash flow (in − out)',kes(C.net),C.net<0?'neg':'pos')}${box('🧾','Still owed to members',kes(C.walletsOwed+C.unpaidWithdrawals))}</div>
+ <div class="grid4" style="margin:0 0 12px">${box('🆕','New members',C.joined)}${box('✅','Activated',C.activated)}${box('⏳','Rewards under review',kes(C.pendingRewards))}${box('🕒','Withdrawals waiting ('+C.unpaidCount+')',kes(C.unpaidWithdrawals))}</div>
+ <h3 style="font-size:15px;margin:6px 0">Where the money came from</h3>${C.byPurpose.map(p=>`<div class="act"><span>${esc(lab[p.purpose]||p.purpose)} <small style="color:var(--mute)">(${p.n})</small></span><b>${kes(p.s)}</b></div>`).join('')||empty('No payments in this period.')}
+ ${C.game&&C.game.staked?`<div class="act"><span>🎡 Lucky Wheel: staked ${kes(C.game.staked)}, paid out ${kes(C.game.paid)}</span><b class="${C.game.staked-C.game.paid<0?'neg':'pos'}">House ${kes(C.game.staked-C.game.paid)}</b></div>`:''}<h3 style="font-size:15px;margin:14px 0 6px">Last 14 days</h3><div class="wide"><table><tr><th>Day</th><th>In</th><th>Out</th><th>Net</th></tr>${C.daily.map(d=>`<tr><td>${esc(d.day)}</td><td>${kes(d.money_in)}</td><td>${kes(d.money_out)}</td><td class="${d.money_in-d.money_out<0?'neg':'pos'}">${kes(d.money_in-d.money_out)}</td></tr>`).join('')}</table></div>
+ <p style="color:var(--mute);font-size:13px;margin-top:10px;line-height:1.6">Cash in counts member payments only (activation, packages, videos, Boost). Client income and running costs are not included. “Owed” is every wallet balance plus withdrawals not yet paid. Dates use when the payment or withdrawal was requested.</p></div>`};
+async function reloadMl(){try{D.aMl=await api('/admin/members-list?status='+(D.mlStatus||'all')+'&q='+encodeURIComponent(D.mlQ||''));render()}catch(e){toast(e.message)}}
+function mlSet(k){D.mlStatus=k;reloadMl()}
+function mlSearch(){D.mlQ=$('ml_q').value.trim();reloadMl()}
+async function mlMore(){
+ try{const r=await api('/admin/members-list?status='+(D.mlStatus||'all')+'&q='+encodeURIComponent(D.mlQ||'')+'&offset='+D.aMl.rows.length);D.aMl.rows=D.aMl.rows.concat(r.rows);D.aMl.total=r.total;render()}catch(e){toast(e.message)}
+}
+async function mlExport(){
+ try{const r=await api('/admin/members-list?status='+(D.mlStatus||'all')+'&q='+encodeURIComponent(D.mlQ||'')+'&limit=5000');
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const csv=['Name,Username,Phone,Status,Joined,Activated on,Wallets (KES),Referrals'].concat(r.rows.map(u=>[u.name,u.username,u.phone,u.suspended?'Suspended':u.activated?'Activated':'Not activated',new Date(u.created_at).toISOString().slice(0,10),u.activated_at?new Date(u.activated_at).toISOString().slice(0,10):'',u.wallets,u.refs].map(q).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='taskora-members.csv';document.body.appendChild(a);a.click();a.remove();toast('Exported '+r.rows.length+' members')}catch(e){toast(e.message)}
+}
+async function cfSet(d){D.cfDays=d;try{D.aCf=await api('/admin/cashflow?days='+d);render()}catch(e){toast(e.message)}}
+const WHEEL_COLORS=['#e5202f','#f47a1f','#fcd116','#43b02a','#1e90e0','#a02ca0','#d81b8a'];
+function sliceMap(segs){ // which result each slice of the picture belongs to: spread out, roughly following the real chances
+ const N=24,tot=segs.reduce((a,x)=>a+x.w,0),c=segs.map(x=>Math.max(1,Math.round(x.w/tot*N)));
+ c[c.indexOf(Math.max(...c))]+=N-c.reduce((a,b)=>a+b,0);
+ const placed=c.map(()=>0),out=[];
+ for(let s=0;s<N;s++){let best=0,bv=-1e9;c.forEach((n,o)=>{const v=n*(s+1)/N-placed[o];if(v>bv&&placed[o]<n){bv=v;best=o}});placed[best]++;out.push(best)}
+ return out;
+}
+function wheelSvg(segs,rot){
+ const map=sliceMap(segs);D.sl=map;
+ const N=map.length,cx=150,cy=160,R=130,step=360/N,P=(a,r)=>[(cx+r*Math.sin(a*Math.PI/180)).toFixed(2),(cy-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+ let sl='',tx='',studs='';
+ map.forEach((o,k)=>{const a0=k*step,p0=P(a0,R),p1=P(a0+step,R),mid=a0+step/2,q=P(mid,R-22),lab=segs[o].mult===0?'✕':segs[o].label;
+  sl+=`<path d="M${cx} ${cy}L${p0[0]} ${p0[1]}A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}Z" fill="${WHEEL_COLORS[k%7]}" stroke="#1a1d24" stroke-width="1.5"/>`;
+  tx+=`<text x="${q[0]}" y="${q[1]}" transform="rotate(${mid} ${q[0]} ${q[1]})" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="800" fill="#fff" stroke="#000" stroke-width="2.2" paint-order="stroke" style="font-family:inherit">${esc(lab)}</text>`});
+ for(let i=0;i<36;i++){const q=P(i*10+5,140);studs+=`<circle cx="${q[0]}" cy="${q[1]}" r="2.2" fill="#fff" fill-opacity=".85"/>`}
+ return `<svg viewBox="0 0 300 320" style="width:100%;max-width:320px;display:block;margin:6px auto 0" role="img" aria-label="Prize wheel"><circle cx="150" cy="160" r="148" fill="#1a1d24"/><g id="wheel" style="transform-origin:150px 160px;transform:rotate(${rot}deg)">${sl}${tx}</g><circle cx="150" cy="160" r="132" fill="none" stroke="#1a1d24" stroke-width="2"/>${studs}<circle cx="150" cy="160" r="46" fill="#0b0d12"/><circle cx="150" cy="160" r="40" fill="none" stroke="#e5202f" stroke-width="3"/><path id="hubT" d="M118 160A32 32 0 0 1 182 160" fill="none"/><path id="hubB" d="M182 160A32 32 0 0 1 118 160" fill="none"/><text font-size="8.5" font-weight="800" fill="#fff" letter-spacing=".5" style="font-family:inherit"><textPath href="#hubT" startOffset="50%" text-anchor="middle">SPIN TO WIN</textPath></text><text font-size="8.5" font-weight="800" fill="#fff" letter-spacing=".5" style="font-family:inherit"><textPath href="#hubB" startOffset="50%" text-anchor="middle">SPIN TO WIN</textPath></text><circle cx="150" cy="160" r="8" fill="#cbd5e1"/><polygon points="136,0 164,0 150,30" fill="#e5202f" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`;
+}
+async function playWheel(){
+ if(D.spinning)return;
+ const G=D.gc,stake=D.stake&&G.stakes.includes(D.stake)?D.stake:G.stakes[0],b=$('spinbtn'),say=t=>{const e=$('wmsg');if(e)e.textContent=t};
+ D.spinning=true;D.last=null;if(b)b.disabled=true;say('');
+ const stop=m=>{clearInterval(pollP);D.spinning=false;if(m)say(m);const x=$('spinbtn');if(x)x.disabled=false};
+ try{
+  await api('/game/play',{body:{stake,phone:$('wph').value.trim()}});
+  say('📲 Check your phone and enter your M-Pesa PIN. Waiting for confirmation…');
+  let n=0;clearInterval(pollP);
+  pollP=setInterval(async()=>{
+   n++;
+   try{
+    const st=await api('/game/status');
+    if(st.status==='Done'){clearInterval(pollP);spinTo(st.result);return}
+    if(st.status==='Failed'){stop(st.message);return}
+   }catch(e){}
+   if(n>=40)stop('We haven’t received the payment yet. If you paid, your result will be saved: check Notifications in a minute.');
+  },3000);
+ }catch(e){D.spinning=false;toast(e.message);say(e.message);if(b)b.disabled=false}
+}
+function spinTo(r){ // payment confirmed: turn the wheel to the result the server drew
+ const segs=D.gc.segments,tot=segs.reduce((a,x)=>a+x.w,0);let cum=0;for(let i=0;i<r.index;i++)cum+=segs[i].w;
+ const own=(D.sl||[]).map((o,k)=>o===r.index?k:-1).filter(k=>k>=0),k=own.length?own[Math.floor(Math.random()*own.length)]:0,step=360/((D.sl||[]).length||24),mid=(k+.5)*step+(Math.random()-.5)*step*.6;
+ D.rot=Math.floor((D.rot||0)/360)*360+360*6+(360-mid);
+ const w=$('wheel');if(w){w.style.transition='transform 4.5s cubic-bezier(.12,.7,.1,1)';w.style.transform='rotate('+D.rot+'deg)'}
+ const e=$('wmsg');if(e)e.textContent='Payment received. Spinning…';
+ setTimeout(async()=>{D.spinning=false;D.last=r;try{await refresh()}catch(x){}D.gcT=0;try{D.gc=await api('/game/config')}catch(x){}render()},4700);
+}
+async function ackGame(){
+ if(!$('g18').checked)return toast('Please tick the box to continue');
+ try{await api('/game/ack',{method:'POST'});D.gc=await api('/game/config');render()}catch(e){toast(e.message)}
+}
+async function excludeGame(){
+ const d=$('ex_d').value;if(!confirm('Pause the Lucky Wheel for '+d+' days? You will not be able to turn it back on before then.'))return;
+ try{await api('/game/exclude',{body:{days:+d}});D.gc=await api('/game/config');render();toast('Lucky Wheel paused')}catch(e){toast(e.message)}
+}
+async function freeSpin(){
+ try{const r=await api('/spin',{method:'POST'});await refresh();render();toast(r.prize>0?'🎉 You won '+kes(r.prize)+'! Added to your Main wallet.':'No prize this time. Good luck!')}catch(e){toast(e.message)}
+}
+async function searchMembers(){
+ const q=$('ms_q').value.trim();
+ if(!q){D.aSearch=[];render();return}
+ try{D.aSearch=await api('/admin/member-search?q='+encodeURIComponent(q));render()}catch(e){toast(e.message)}
+}
+async function inspectMember(id){
+ try{D.aMember=await api('/admin/member/'+id);render()}catch(e){toast(e.message)}
+}
+async function toggleSuspend(id,suspend){
+ if(!confirm(suspend?'Suspend this member? They will not be able to log in or withdraw.':'Unsuspend this member?'))return;
+ try{await api('/admin/member/'+id+'/suspend',{body:{suspend}});toast(suspend?'Member suspended':'Member unsuspended');await inspectMember(id);await refresh()}catch(e){toast(e.message)}
+}
+async function fixMember(id,action){
+ const body={action};
+ if(action==='adjust'){body.wallet=$('fix_w').value;body.amount=+$('fix_amt').value;body.note=$('fix_note').value}
+ try{await api('/admin/member/'+id+'/fix',{body});toast('Account updated');await inspectMember(id);await refresh()}catch(e){toast(e.message)}
+}
+
+const taskRow=k=>`<div class="row"><div class="thumb">${esc(k.icon)}</div><div class="t"><b>${esc(k.title)}${k.boost_only?' <span class="pill a">🚀 Boost</span>':''}</b><small>${esc(k.description)}</small></div><div><span class="price">${kes(k.reward)}</span><br><small style="color:var(--mute)">⏱ ${k.minutes} min</small></div><button class="btn sm" onclick="startTask(${k.id})">Start</button></div>`;
+const actRows=()=>D.tx.slice(0,5).map(a=>`<div class="act"><span>${esc(a.text)}</span><span class="${a.amount<0?'neg':'pos'}">${a.amount===0?'':(a.amount<0?'-':'+')+kes(Math.abs(a.amount))}</span><span style="color:var(--mute)">${ago(a.created_at)}</span></div>`).join('')||'<p style="color:var(--mute)">No activity yet.</p>';
+const refCard=()=>{const p=Math.min(me.refs,10)*10;return `<div class="card"><h2>👥 Your referral progress</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="ring" style="background:conic-gradient(var(--g2) ${p}%,var(--line) 0)"><div><span>${Math.min(me.refs,10)}/10<small>Activated</small></span></div></div><div class="card" style="flex:1;min-width:140px"><small style="color:var(--mute)">Current reward</small><br><strong style="font-size:24px">${kes(me.refReward)}</strong></div></div><p style="margin-top:14px;font-size:14px">Your referral link</p><div class="copy"><input id="rl" readonly value="${esc(me.link)}"><button class="btn" onclick="copyLink()">Copy</button></div></div>`};
+const empty=t=>`<p style="color:var(--mute)">${t}</p>`;
+
+const V={
+dashboard(){const left=Math.max(0,10-me.refs),inRev=D.subs.filter(s=>s.status==='Pending').length;
+ const chkCard=me.checkedInToday
+  ?`<div class="card" style="margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>📅 Daily check-in complete</b><br><small style="color:var(--mute)">Streak: <b>${me.checkinStreak} day${me.checkinStreak===1?'':'s'}</b> · Check in 7 days in a row for a ${kes(me.checkinDay7Bonus)} bonus!</small></div><span class="pill a">Checked in ✓</span></div>`
+  :`<div class="card" style="margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>📅 Daily check-in bonus</b><br><small style="color:var(--mute)">Claim your free ${kes(me.checkinReward)} today (Current streak: ${me.checkinStreak} day${me.checkinStreak===1?'':'s'}).</small></div><button class="btn sm" onclick="doCheckin()">Check in +${kes(me.checkinReward)}</button></div>`;
+ return `<div class="hero"><div><h1>Welcome back, <span>${esc(me.name.split(' ')[0])}!</span></h1><p>Keep completing tasks, grow your earnings, and unlock more rewards.</p><button class="btn" onclick="go('tasks')">Explore tasks →</button></div>
+ <div class="tier">Your current tier<b class="gold">👑 ${me.tier} Member</b>${me.nextTier?`Next tier: ${me.nextTier}<div class="bar"><i style="width:${Math.min(me.refs,10)*10}%"></i></div><small>Invite ${left} more friends (${me.refs}/10)</small>`:'<small>You’ve reached the top tier 🎉</small>'}</div></div>
+ ${me.spin?`<div class="card" style="margin:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px"><b>🎁 You have a free spin waiting!</b><button class="btn sm" onclick="showSpin()">Spin</button></div>`:''}
+ ${chkCard}
+ <div class="grid4">
+ <div class="card stat"><div class="ic" style="background:#dcfce7">💰</div><div><small>Main wallet</small><strong>${kes(me.balance)}</strong></div></div>
+ <div class="card stat"><div class="ic" style="background:#dbeafe">✅</div><div><small>Tasks completed</small><strong>${me.done}</strong><small>${me.tasksToday}/${me.taskLimit} submitted today</small></div></div>
+ <div class="card stat"><div class="ic" style="background:#ede9fe">👥</div><div><small>Referrals</small><strong>${me.refs}</strong></div></div>
+ <div class="card stat"><div class="ic" style="background:#ffedd5">⏳</div><div><small>Pending rewards</small><strong>${kes(me.pending)}</strong><small>${inRev} task${inRev===1?'':'s'} under review</small></div></div></div>
+ <h2 style="margin:6px 0 10px">Earning ways</h2><div class="tiles">${[['forex','📈','Forex Trading'],['ai','🤖','AI Training'],['hotel','🏨','Hotel Reviews'],['surveys','📊','Surveys'],['videos','▶️','YouTube Views'],['wheel','🎡','Lucky Wheel'],['referrals','👥','Refer & Earn'],['proofs','🧾','Payment Proof']].map(t=>`<button class="tile" onclick="go('${t[0]}')"><span class="ti">${t[1]}</span>${t[2]}</button>`).join('')}</div><br>
+ <div class="cols"><div class="card"><h2>Available tasks <a href="#tasks" style="float:right;font-size:14px;color:var(--g)">View all →</a></h2>${D.tasks.slice(0,3).map(taskRow).join('')||empty('No tasks right now. Check back soon.')}</div>${refCard()}</div>
+ <div class="cols"><div class="card"><h2>⚡ Recent activity</h2>${actRows()}</div><div class="promo"><h2>Grow together</h2><p style="margin:6px 0 16px">Invite friends and earn rewards based on your network.</p><button class="btn" onclick="go('referrals')">Invite now →</button></div></div>`},
+tasks(){const q=$('q').value.toLowerCase();const l=D.tasks.filter(k=>(k.title+k.description).toLowerCase().includes(q));
+ return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><h2 style="margin:0">Find tasks</h2><span class="pill ${me.tasksToday>=me.taskLimit?'r':'a'}">Daily limit: ${me.tasksToday} / ${me.taskLimit} tasks used today</span></div>${l.map(taskRow).join('')||empty('No tasks match.')}</div>`},
+surveys(){const S=D.sv;
+ if(!S.package)return `<div class="card"><h2>📊 Surveys</h2><p style="color:var(--mute);line-height:1.7">Choose a package to get access to paid surveys for ${S.days} days. The package price buys <b>access</b> only. Each survey pays the reward shown on it, and surveys are only available when clients post them, so earnings are not guaranteed.</p></div><br>${S.packages.map(p=>`<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2 style="margin:0">${esc(p.name)}</h2><small style="color:var(--mute)">Access to up to ${p.daily} surveys per day</small></div><button class="btn" onclick="buyAsk('${esc(p.name)}')">${kes(p.price)}</button></div></div>`).join('')}`;
+ const left=Math.max(0,Math.ceil((new Date(S.until)-Date.now())/864e5));
+ return `<div class="card"><h2>📊 Surveys</h2><p style="line-height:1.8"><span class="pill a">${esc(S.package)}</span> ${S.used} of ${S.daily} surveys done today · ${left} day${left===1?'':'s'} of access left</p></div><br><div class="card">${S.surveys.map(v=>`<div class="row"><div class="thumb">📝</div><div class="t"><b>${esc(v.title)}</b><small>${esc(v.description)} · ${v.count} question${v.count===1?'':'s'}</small></div><span class="price">${kes(v.reward)}</span><button class="btn sm" ${S.used>=S.daily?'disabled style="opacity:.5"':''} onclick="openSurvey(${v.id})">Start</button></div>`).join('')||empty('No surveys right now. New ones appear when clients post them.')}</div>`},
+verify(){return `<div class="card"><h2>Verify your phone</h2><p style="color:var(--mute);line-height:1.7">We sent a 6-digit code by SMS to <b>${esc(String(me.phone||'').replace(/^(\d{3})\d+(\d{3})$/,'$1•••••$2'))}</b>. Enter it below to continue.</p><div class="f" style="max-width:none;margin-top:12px"><label>Code<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"></label><button class="pay" onclick="verifyOtp()">Verify</button><button class="btn" id="rsb" style="background:var(--line);color:var(--ink)" onclick="resendOtp()">Resend code</button></div></div>`},
+forex(){return catView('forex')},
+ai(){return catView('ai')},
+hotel(){return catView('hotel')},
+wheel(){
+ if(!D.gc||Date.now()-(D.gcT||0)>20000){D.gcT=Date.now();api('/game/config').then(r=>{D.gc=r;if(view==='wheel'&&!D.spinning)render()}).catch(()=>{})}
+ const G=D.gc;
+ const free=me.spin?`<div class="card" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><b>🎁 You have a free spin</b><button class="btn sm" onclick="freeSpin()">Use free spin</button></div>`:'';
+ if(!G)return free+'<div class="boot" role="status"><i></i></div>';
+ if(!G.enabled)return free+`<div class="card"><h2>🎡 Lucky Wheel</h2><p style="color:var(--mute);line-height:1.7">The Lucky Wheel is coming soon.</p></div>`;
+ const rg=`<div class="card" style="margin-top:14px"><h2>Play responsibly</h2><p style="color:var(--mute);line-height:1.7;font-size:14px">You can lose your whole stake. Only play with money you can afford to lose. 18+ only. If it stops being fun, pause the wheel for yourself.</p><div class="copy"><select id="ex_d" style="flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)"><option value="7">Pause for 7 days</option><option value="30">Pause for 30 days</option><option value="90">Pause for 90 days</option><option value="180">Pause for 180 days</option></select><button class="btn" style="background:#e11d48" onclick="excludeGame()">Pause</button></div></div>`;
+ const lic=`<p style="color:var(--mute);font-size:12px;margin-top:10px">Licensed by the Betting Control and Licensing Board, licence no. ${esc(G.licence)}</p>`;
+ if(!G.acked)return free+`<div class="card"><h2>🎡 Lucky Wheel</h2><p style="color:var(--mute);line-height:1.7;margin-bottom:12px">Pay your stake by M-Pesa and spin. Winnings go into your Main wallet. The wheel pays back about ${G.rtp}% of all stakes over time, so you will lose more often than you win.</p><label style="display:flex;gap:10px;align-items:flex-start;line-height:1.5;margin-bottom:12px"><input id="g18" type="checkbox" style="width:20px;height:20px;flex:none;margin-top:1px"><span>I am 18 or older and I understand I can lose my stake.</span></label><button class="btn" onclick="ackGame()">Continue</button>${lic}</div>`;
+ if(G.excludedUntil)return free+`<div class="card"><h2>🎡 Lucky Wheel</h2><p style="color:var(--mute);line-height:1.7">You paused the Lucky Wheel until <b>${new Date(G.excludedUntil).toLocaleDateString('en-KE')}</b>. It can’t be turned back on before then.</p>${lic}</div>`;
+ const st=D.stake&&G.stakes.includes(D.stake)?D.stake:G.stakes[0],tot=G.segments.reduce((a,x)=>a+x.w,0),cols=['#64748b','#0ea5e9','#16a34a','#a855f7','#f59e0b','#e11d48'];
+ let a=0;const parts=G.segments.map((x,i)=>{const f=a;a+=x.w/tot*360;return cols[i%6]+' '+f+'deg '+a+'deg'}).join(',');
+ const left=Math.max(0,G.dailyLossLimit-G.todayLoss),L=D.last;
+ return free+`<div class="card" style="text-align:center"><h2>🎡 Lucky Wheel</h2><p style="color:var(--mute);margin-bottom:6px">Winnings are paid into your Main wallet: <b>${kes(me.balance)}</b></p>
+ ${wheelSvg(G.segments,D.rot||0)}
+ <p style="color:var(--mute);font-size:12px;margin:6px 0 0">The picture is for show. Your real chances are listed below.</p><p style="min-height:26px;font-weight:700">${L?(L.prize>0?'🎉 '+(L.prize>L.stake?'You won ':'You got back ')+kes(L.prize):'No win this time.'):''}</p>
+ <p style="color:var(--mute);font-size:13px;margin:6px 0">Choose your stake</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">${G.stakes.map(x=>`<button class="btn sm" style="${x===st?'':'background:var(--line);color:var(--ink)'}" onclick="D.stake=${x};render()">${kes(x)}</button>`).join('')}</div>
+ <div class="f" style="max-width:none;text-align:left;margin-bottom:12px"><label>M-Pesa number<input id="wph" inputmode="tel" value="${esc(me.phone||'')}" placeholder="07xxxxxxxx"></label></div><button id="spinbtn" class="pay" onclick="playWheel()" ${left<st?'disabled':''}>Pay ${kes(st)} with M-Pesa &amp; spin</button><p id="wmsg" style="margin-top:10px;line-height:1.6;min-height:22px"></p>
+ <p style="color:var(--mute);font-size:13px;margin-top:10px;line-height:1.6">Pays back about ${G.rtp}% of stakes over time. Open “Your chances” below for the full odds. Daily loss limit ${kes(G.dailyLossLimit)}, left today ${kes(left)}.</p>${lic}</div>
+ <details class="card faq" style="margin-top:14px"><summary>Your chances: pays back about ${G.rtp}%</summary><p style="color:var(--mute);font-size:13px;margin-bottom:6px;line-height:1.6">The wheel picture is only for show, so slice sizes are not the exact chances. The real chances are below. The game pays back about ${G.rtp}% of stakes over time. Prizes for a ${kes(st)} stake:</p>${G.segments.map((x,i)=>`<div class="act"><span>${esc(x.label)}</span><span><b>${kes(Math.round(st*x.mult))}</b> <small style="color:var(--mute)">· ${(x.w/tot*100).toFixed(1)}% chance</small></span></div>`).join('')}</details>${rg}`},
+spin(){setTimeout(()=>go('wheel'),0);return V.dashboard()},
+activate(){return `<div class="card"><h2>Activate Account</h2><p style="color:var(--mute);line-height:1.7">Complete a one-time payment to unlock your dashboard and earning modules.</p>
+<div class="feebox"><small style="color:var(--mute);letter-spacing:.5px">ACTIVATION FEE</small><div style="font-size:34px;font-weight:800">${kes(me.activationFee)}</div><small style="color:var(--mute)">One time payment via M-Pesa</small></div>
+${me.payMode==='paybill'?paybillForm(me.activationFee,{purpose:'activation'}):`<div class="f" style="max-width:none"><label>M-Pesa number<input id="ap" inputmode="tel" value="${esc(me.phone||'')}" placeholder="E.g. 07xxxxxxxx or 01xxxxxxxx"></label><button id="apb" class="pay" onclick="payActivation()">Pay Activation Fee</button></div>
+<p id="payMsg" style="margin-top:12px;line-height:1.6"></p>`}
+<p style="color:var(--mute);font-size:13px;margin-top:12px;line-height:1.6">This fee gives you access to the platform. Earnings depend on the tasks available and are not guaranteed.${me.unlockPct>0?` To withdraw from your other wallets, your Main wallet (referrals, spin and trading) must first reach ${me.unlockPct}% of the ${kes(me.minWithdraw)} minimum withdrawal.`:''} Paid but not activated? <a href="#support" style="color:var(--g)">Contact support</a>.</p>
+</div>`},
+proofs(){
+ return `<div class="card"><h2>🧾 Recent Withdrawals (Payment Proof)</h2><p style="color:var(--mute);line-height:1.6;margin-bottom:12px">Recent M-Pesa payouts sent to verified Taskora members. Full names and phone numbers are hidden for privacy.</p>
+ ${D.payouts.length?`<table><tr><th>Member</th><th>Amount Paid</th><th>Wallet</th><th>Paid</th></tr>${D.payouts.map(p=>`<tr><td><b>${esc(p.firstName)}</b></td><td class="pos">${kes(p.amount)}</td><td>${WNAMES[p.wallet]||'Main'}</td><td style="color:var(--mute)">${ago(p.createdAt)}</td></tr>`).join('')}</table>`:empty('No paid withdrawals recorded yet.')}</div>`;
+},
+videos(){return `<div class="grid4" style="grid-template-columns:1fr 1fr"><div class="card"><small style="color:var(--mute)">Avail. balance</small><strong style="display:block;font-size:22px">${kes(me.balance)}</strong></div><div class="card"><small style="color:var(--mute)">Lifetime earned</small><strong style="display:block;font-size:22px">${kes(me.lifetime)}</strong></div></div>
+<div class="card"><b>How it works</b><ol style="margin:8px 0 0 18px;line-height:1.8;font-size:14px"><li>Unlock a video by paying the fee with M-Pesa. The fee is not refunded.</li><li>Watch the whole video on YouTube.</li><li>Like it and leave a real comment.</li><li>Come back and submit your comment as proof. The reward is paid after review.</li></ol></div><br>
+${D.vids.map(videoCard).join('')||empty('No videos right now. Check back soon.')}`},
+subs(){return `<div class="card wide"><h2>My submissions</h2>${D.subs.length?`<table><tr><th>Task</th><th>Reward</th><th>Status</th><th>When</th></tr>${D.subs.map(s=>`<tr><td>${esc(s.title)}</td><td>${kes(s.reward)}</td><td><span class="pill ${pc(s.status)}">${s.status}</span>${s.status==='Rejected'&&s.reject_reason?'<br><small style="color:var(--mute)">'+esc(s.reject_reason)+'</small>':''}</td><td>${ago(s.created_at)}</td></tr>`).join('')}</table>`:empty('No submissions yet. Start a task to see it here.')}</div>`},
+wallet(){return `<div class="card"><h2>My wallets</h2>${walletRows()}${progressBar()}</div><br><div class="card"><h2>Transactions</h2>${actRows()}<br><button class="btn" onclick="go('withdraw')">Withdraw</button></div>`},
+withdraw(){
+ const un=me.mainPct>=me.unlockPct,W=me.wallets||{main:me.balance};
+ const rows=Object.keys(WNAMES).map(k=>{const lock=k!=='main'&&!un;return `<label class="wrow${lock?' lk':''}"><span>${WNAMES[k]}: <b>${kes(W[k]||0)}</b>${lock?' 🔒':''}</span><input type="radio" name="wal" value="${k}" ${k==='main'?'checked':''} ${lock?'disabled':''}></label>`}).join('');
+ return `<div class="cols"><div class="card"><h2>Withdraw to M-Pesa</h2><p style="color:var(--mute);margin-bottom:10px">Choose a wallet. Minimum ${kes(me.minWithdraw)}.</p><div class="wlist">${rows}</div>${progressBar()}<div class="f" style="margin-top:14px"><label>Amount (KES)<input id="wa" type="number" min="${me.minWithdraw}" placeholder="${me.minWithdraw}"></label><label>M-Pesa number<input id="wp" value="${esc(me.phone||'')}" placeholder="0712 345 678" inputmode="tel"></label><button class="btn" onclick="withdraw()">Request withdrawal</button></div></div><div class="card wide"><h2>History</h2>${D.wd.length?`<table><tr><th>Amount</th><th>Wallet</th><th>Number</th><th>Status</th><th>When</th></tr>${D.wd.map(w=>`<tr><td>${kes(w.amount)}</td><td>${WNAMES[w.wallet||'main']}</td><td>${esc(w.phone)}</td><td><span class="pill ${pc(w.status)}">${w.status}</span></td><td>${ago(w.created_at)}</td></tr>`).join('')}</table>`:empty('No withdrawals yet.')}</div></div>`},
+referrals(){
+ const wp=Math.min(100,Math.round(me.weekCount*100/me.weeklyTarget));
+ const L=D.lb||{prize:100,leaders:[],lastWinner:null};
+ const lbRows=L.leaders.length?`<table><tr><th>#</th><th>Member</th><th>Activated Referrals</th></tr>${L.leaders.map(r=>`<tr style="${r.isMe?'background:var(--chip);font-weight:700':''}"><td>${r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':r.rank}</td><td>${esc(r.firstName)} <small style="color:var(--mute)">@${esc(r.username||'')}</small>${r.isMe?' (You)':''}</td><td><b>${r.refs}</b></td></tr>`).join('')}</table>`:empty('No activated referrals yet this week. Invite a friend to take #1!');
+ return `<div class="card" style="margin-bottom:14px;background:linear-gradient(120deg,#052e2b,#0f6b43);color:#fff"><b style="font-size:17px">🎯 Weekly bonus</b><p style="margin:8px 0 12px;line-height:1.6">Get a bonus of Ksh. ${me.weeklyBonus} on Sunday 10pm if you get ${me.weeklyTarget} activated referrals within this week.</p><div class="pbar" style="background:#ffffff33"><i style="width:${wp}%"></i></div><small style="display:block;margin-top:6px">${me.weekCount} of ${me.weeklyTarget} activated referrals this week</small></div>
+ <div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><h2 style="margin:0">🏆 Weekly Referral Leaderboard</h2><span class="pill a">#1 Prize: ${kes(L.prize||me.leaderboardPrize||100)}</span></div><p style="color:var(--mute);font-size:13px;line-height:1.6;margin-bottom:10px">Top referrer every Sunday at 10:00 PM EAT wins <b>${kes(L.prize||100)}</b> automatically into their Main wallet.${L.lastWinner?` Last week's #1 winner: <b>${esc(L.lastWinner.firstName)}</b> (${kes(L.lastWinner.amount)}).`:''}</p>${lbRows}</div>
+ <div class="cols">${refCard()}<div class="card"><h2>My Team</h2><div style="display:flex;gap:10px;margin-bottom:14px"><div class="card" style="flex:1;padding:12px"><small style="color:var(--mute)">Total invites</small><br><b style="font-size:22px">${me.invites}</b></div><div class="card" style="flex:1;padding:12px"><small style="color:var(--mute)">Total activated</small><br><b style="font-size:22px">${me.refs}</b></div></div><h2>How it works</h2><p style="line-height:1.7">Share your link. You earn ${kes(me.referralBonus)} in your Main wallet when a friend you invite activates their account. Reach 10 activated friends to unlock Platinum.</p>${progressBar()}</div></div>`},
+membership(){const T4=[['Bronze','0 referrals','Basic tasks'],['Silver','3 referrals','Higher paying tasks'],['Gold','6 referrals','Priority review'],['Platinum','10 referrals','Fast withdrawals & bonus tasks']];
+ return `<div class="grid4">${T4.map(t=>`<div class="card" style="${t[0]===me.tier?'outline:2px solid var(--g)':''}"><h2>${t[0]}${t[0]===me.tier?' ✓':''}</h2><b>${t[1]}</b><p style="color:var(--mute);margin-top:6px">${t[2]}</p></div>`).join('')}</div>`},
+premium(){
+ const wa='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hello Taskora admin, I need help with Boost. My username: '+(me.username||me.email));
+ const perks=[['⚡','Faster reviews','Your tasks, surveys and video proofs are reviewed before other members’.'],['💼','Boost-only tasks','Some tasks are open only to Boost members. They carry a 🚀 Boost tag.'],['🎯','Bigger referral bonus',`You earn ${kes(me.boostRefBonus)} instead of ${kes(me.referralBonus)} for each friend who activates.`],['⬆️','Priority withdrawals','Your withdrawal requests are paid before other requests.']];
+ const left=me.boost?Math.max(1,Math.ceil((new Date(me.boostUntil)-Date.now())/864e5)):0;
+ const buy=me.boost?`<span class="pill a">Boost active · ${left} day${left===1?'':'s'} left</span>`:pendingFor({purpose:'boost'})?'<span class="pill p">Payment being confirmed</span>':`<button class="btn" onclick="boostAsk()">Get Boost for ${kes(me.boostPrice)}</button>`;
+ return `<div class="card"><h2>🚀 Taskora Boost</h2><div id="stage" class="stage"></div><p style="color:var(--mute);font-size:13px;margin:8px 0 14px;line-height:1.6">Drag left or right to rotate. The machine is only an illustration. Boost does not mine, trade or earn anything for you.</p>
+ <div class="feebox" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><small style="color:var(--mute);letter-spacing:.5px">BOOST · ${me.boostDays} DAYS</small><div style="font-size:30px;font-weight:800">${kes(me.boostPrice)}</div><small style="color:var(--mute)">One payment by M-Pesa. Not refundable.</small></div>${buy}</div></div><br>
+ <h2>What you get</h2><div class="grid4" style="margin-top:0">${perks.map(p=>`<div class="card"><div class="ti" style="margin-bottom:10px">${p[0]}</div><b>${p[1]}</b><p style="color:var(--mute);margin-top:6px;line-height:1.6;font-size:14px">${p[2]}</p></div>`).join('')}</div>
+ <div class="card"><p style="color:var(--mute);font-size:13px;line-height:1.7">Boost is not an investment. Taskora does not pay returns on money you pay. Your rewards still come only from approved tasks and friends you refer, and tasks depend on what clients post, so earnings are not guaranteed. Questions? <a class="lnk" href="${wa}" target="_blank" rel="noopener">Message the admin</a>.</p></div>`},
+learn(){
+ const guides=[
+  ['✅','How to pass task & survey reviews','Read every instruction carefully before submitting. Write clear, specific feedback in your own words (at least 2–3 complete sentences). Copy-pasted, one-word, or AI-spam responses are rejected automatically.'],
+  ['🎬','Getting YouTube video proofs approved','Watch the entire video for at least the required duration before submitting. Leave a genuine, relevant comment on the video and enter your exact YouTube channel name so reviewers can verify it quickly.'],
+  ['🛡️','Staying safe from online scams','Taskora staff will NEVER ask for your M-Pesa PIN, SMS verification code, or password. Only pay through the official STK prompt or Paybill shown inside the app, and ignore anyone promising guaranteed daily returns.'],
+  ['💸','Reaching withdrawal thresholds faster','Keep your daily check-in streak alive for the Day 7 bonus, submit high-accuracy work to avoid rejections, and share your referral link with real friends who plan to complete tasks.']
+ ];
+ return `<div class="card"><h2>📘 Learning Hub</h2><p style="color:var(--mute);line-height:1.6;margin-bottom:14px">Short guides to help you get every submission approved and keep your account secure.</p>
+ ${guides.map(g=>`<div class="row" style="align-items:flex-start"><div class="thumb">${g[0]}</div><div class="t"><b>${g[1]}</b><small style="display:block;line-height:1.7;margin-top:4px">${g[2]}</small></div></div>`).join('')}</div>`;
+},
+faq(){
+ const items=[
+  ['How do withdrawals work?','Once any unlocked wallet reaches the minimum withdrawal amount ('+kes(me.minWithdraw)+'), go to Withdrawals, select your wallet, enter your M-Pesa number, and submit. Admin processes payouts manually, usually within 3 hours on weekdays (slightly longer on weekends or public holidays).'],
+  ['Why are some wallets locked for withdrawal?','If a minimum Main wallet progress rule is active, your Main wallet (referrals, daily check-ins, spin, and trading tasks) must reach the target percentage shown on your Wallet page before other wallets unlock.'],
+  ['Why was my task, survey, or video proof rejected?','Submissions are rejected if the instructions were not followed, answers were copied/rushed/nonsensical, the YouTube comment could not be found on the video, or you closed the video before the required watch duration finished.'],
+  ['What should I do if an M-Pesa payment did not go through?','First wait 60 seconds and refresh the page—late Safaricom callbacks often confirm automatically. If M-Pesa deducted your money but your account or package did not activate, keep your 10-character M-Pesa confirmation SMS code and message the admin on WhatsApp via Help & Support.'],
+  ['How many tasks can I submit per day?','Standard members can submit up to '+me.taskLimit+' tasks per day (resets at midnight Nairobi time). Boost members get a higher daily task limit plus priority review.']
+ ];
+ return `<div class="card"><h2>❓ Frequently Asked Questions</h2><p style="color:var(--mute);margin-bottom:10px">Quick answers about payouts, reviews, and M-Pesa payments.</p>
+ ${items.map((x,i)=>`<details class="faq" ${i===0?'open':''}><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}
+ <div style="margin-top:14px"><button class="btn sm" onclick="go('support')">Still need help? Contact Support</button></div></div>`;
+},
+support(){
+ const wa='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Hello Taskora admin, I need help. My username: '+(me.username||me.email));
+ const info=t=>`<div class="inf"><span class="i">i</span><p>${esc(t)}</p></div>`;
+ return `<h1 class="ptitle">Help &amp; Support</h1><div class="crumb"><a href="#dashboard">Dashboard</a> &nbsp;-&nbsp; Help &amp; Support</div>
+ <div class="card" style="margin-top:14px"><h3 class="sh">Wallet &amp; Withdrawals</h3>${info(SUPPORT_TEXT.wd1)}${info(SUPPORT_TEXT.wd2)}
+ <h3 class="sh" style="margin-top:22px">Contacting Admin</h3>${info(SUPPORT_TEXT.admin)}
+ <a class="gbtn" href="${wa}" target="_blank" rel="noopener">Contact admin</a></div>`},
+settings(){let t='auto';try{t=localStorage.getItem('tk-theme')||'auto'}catch(e){}
+ return `<div class="card"><h2>Settings</h2><div class="f"><label>Name<input value="${esc(me.name)}" disabled></label><label>Username<input value="${esc(me.username||me.email)}" disabled></label><label>Theme<select onchange="try{localStorage.setItem('tk-theme',this.value)}catch(e){}applyTheme()"><option value="auto" ${t==='auto'?'selected':''}>Match device</option><option value="light" ${t==='light'?'selected':''}>Light</option><option value="dark" ${t==='dark'?'selected':''}>Dark</option></select></label><p style="font-size:14px"><a class="lnk" onclick="showLegal('terms')">Terms of Service</a> · <a class="lnk" onclick="showLegal('privacy')">Privacy Policy</a></p><button class="btn" style="background:#e11d48" onclick="logout()">Log out</button></div></div><br>
+ <div class="card"><h2>🔒 Change Password</h2><div class="f"><label>Current password<input id="cp_cur" type="password" autocomplete="current-password"></label><label>New password (8+ characters)<input id="cp_new" type="password" autocomplete="new-password"></label><label>Confirm new password<input id="cp_cnf" type="password" autocomplete="new-password"></label><button class="btn" onclick="changePassword()">Update password</button></div></div>`},
+review(){
+ if(!me.isStaff&&!me.isAdmin)return empty('Staff only.');
+ const L=D.aSubs||[],C=D.aClaims||[],S=D.aSv||[];
+ const b=p=>`<button class="btn sm" onclick="adm('${p}/approve')">Approve</button> <button class="btn sm" style="background:#e11d48" onclick="admReject('${p}/reject')">Reject</button>`;
+ return `<div class="card"><h2>🧑‍💼 Review Desk</h2><p style="color:var(--mute);font-size:13px;line-height:1.6">Approve only genuine work. When you reject, write a short reason: the member sees it. You can’t review your own work.</p></div><br>
+ <div class="card wide"><h2>Task submissions</h2>${L.length?`<table><tr><th>Member</th><th>Task</th><th>Answer</th><th></th></tr>${L.map(s=>`<tr><td>${esc(s.name)}${s.boost?' ⚡':''}<br><small>${esc(s.email)}</small></td><td>${esc(s.title)}<br>${kes(s.reward)}</td><td style="max-width:240px">${esc(s.answer)}</td><td style="white-space:nowrap">${b('submissions/'+s.id)}</td></tr>`).join('')}</table>`:empty('Nothing to review.')}</div><br>
+ <div class="card wide"><h2>Survey responses</h2>${S.length?`<table><tr><th>Member</th><th>Survey</th><th>Answers</th><th></th></tr>${S.map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.email)}</small></td><td>${esc(r.title)}<br>${kes(r.reward)}</td><td style="max-width:260px">${r.questions.map((q,i)=>`<small>${esc(q.q)}</small><br>${esc((r.answers||[])[i])}`).join('<br>')}</td><td style="white-space:nowrap">${b('survey-responses/'+r.id)}</td></tr>`).join('')}</table>`:empty('No survey responses to review.')}</div><br>
+ <div class="card wide"><h2>Video proofs</h2>${C.length?`<table><tr><th>Member</th><th>Video</th><th>Comment / channel</th><th></th></tr>${C.map(c=>`<tr><td>${esc(c.name)}<br><small>${esc(c.email)}</small></td><td><a style="color:var(--g)" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(c.youtube_id)}">${esc(c.title)}</a><br>${kes(c.reward)}</td><td style="max-width:240px">${esc(c.comment)}<br><small>${esc(c.channel)}</small></td><td style="white-space:nowrap">${b('claims/'+c.id)}</td></tr>`).join('')}</table>`:empty('No video proofs to review.')}</div>`},
+admin(){
+ if(!me.isAdmin)return empty('Admins only.');
+ const S=D.aStats||{};
+ const mDet=D.aMember?(()=>{
+  const u=D.aMember.user;
+  return `<div class="feebox" style="margin-top:12px">
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div><b style="font-size:17px">${esc(u.name)}</b> <small style="color:var(--mute)">@${esc(u.username||u.email)} · ${esc(u.phone||'')}</small><br>
+    <span class="pill ${u.suspended?'r':u.activated?'a':'p'}">${u.suspended?'Suspended':u.activated?'Activated':'Not activated'}</span>
+    <small style="color:var(--mute)"> · Joined ${ago(u.created_at)} · Referrals: ${D.aMember.refs}</small></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     ${!u.activated?`<button class="btn sm" onclick="fixMember(${u.id},'activate')">Activate</button>`:''}
+     <button class="btn sm" style="background:${u.suspended?'#16a34a':'#e11d48'}" onclick="toggleSuspend(${u.id},${!u.suspended})">${u.suspended?'Unsuspend':'Suspend'}</button>
+    </div>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;font-size:13px">
+    <span class="pill a">Main: ${kes(u.balance)}</span>
+    <span class="pill a">AI: ${kes(u.w_ai)}</span>
+    <span class="pill a">Hotel: ${kes(u.w_hotel)}</span>
+    <span class="pill a">Surveys: ${kes(u.w_surveys)}</span>
+    <span class="pill a">YouTube: ${kes(u.w_youtube)}</span>
+    <span class="pill p">Pending: ${kes(u.pending)}</span>
+   </div>
+   ${(D.aMember.sharedIpUsers.length||D.aMember.sharedDeviceUsers.length)?`<p style="color:#be123c;font-size:13px;margin-bottom:8px">⚠️ Fraud alert: ${D.aMember.sharedIpUsers.length?`Shares IP with ${D.aMember.sharedIpUsers.map(x=>'@'+esc(x.username)).join(', ')}. `:''}${D.aMember.sharedDeviceUsers.length?`Shares device with ${D.aMember.sharedDeviceUsers.map(x=>'@'+esc(x.username)).join(', ')}.`:''}</p>`:''}
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+    <select id="fix_w" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="main">Main</option><option value="ai">AI</option><option value="hotel">Hotel</option><option value="surveys">Surveys</option><option value="youtube">YouTube</option></select>
+    <input id="fix_amt" type="number" placeholder="+/- KES" style="width:110px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)">
+    <input id="fix_note" placeholder="Reason (e.g. Manual credit)" style="flex:1;min-width:140px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)">
+    <button class="btn sm" onclick="fixMember(${u.id},'adjust')">Adjust wallet</button>
+    <button class="btn sm" style="background:var(--line);color:var(--ink)" onclick="fixMember(${u.id},'clear_pending')">Reset pending</button>
+   </div>
+   <div style="margin-top:12px;font-size:13px"><b>Recent transactions:</b>${D.aMember.txs.slice(0,8).map(t=>`<div class="act"><span>${esc(t.text)}</span><span class="${t.amount<0?'neg':'pos'}">${t.amount<0?'-':'+'}${kes(Math.abs(t.amount))}</span><span style="color:var(--mute)">${ago(t.created_at)}</span></div>`).join('')||'<p style="color:var(--mute)">None</p>'}</div>
+  </div>`;
+ })():'';
+
+ return `
+ <div class="grid5">
+  <div class="card"><small style="color:var(--mute)">Total members</small><strong style="display:block;font-size:22px;margin-top:4px">${S.members||0}</strong></div>
+  <div class="card"><small style="color:var(--mute)">Activations</small><strong style="display:block;font-size:22px;margin-top:4px">${S.activations||0}</strong></div>
+  <div class="card"><small style="color:var(--mute)">Money in</small><strong style="display:block;font-size:22px;margin-top:4px;color:var(--g)">${kes(S.moneyIn||0)}</strong></div>
+  <div class="card"><small style="color:var(--mute)">Pending rewards owed</small><strong style="display:block;font-size:22px;margin-top:4px;color:#d97706">${kes(S.pendingOwed||0)}</strong></div>
+  <div class="card"><small style="color:var(--mute)">Withdrawals paid</small><strong style="display:block;font-size:22px;margin-top:4px">${kes(S.withdrawalsPaid||0)}</strong></div>
+ </div>
+
+ ${cashCard()}${membersCard()}<div class="card"><h2>🔎 Member Search &amp; Account Fix</h2>
+  <div class="copy"><input id="ms_q" placeholder="Search by username, full name, or phone (e.g. 0712...)" onkeydown="if(event.key==='Enter')searchMembers()"><button class="btn sm" onclick="searchMembers()">Search</button></div>
+  ${D.aSearch.length?`<div class="wide" style="margin-top:10px"><table><tr><th>Member</th><th>Phone</th><th>Status</th><th>Main</th><th></th></tr>${D.aSearch.map(u=>`<tr><td><b>${esc(u.name)}</b><br><small>@${esc(u.username||u.email)}</small></td><td>${esc(u.phone||'')}</td><td><span class="pill ${u.suspended?'r':u.activated?'a':'p'}">${u.suspended?'Suspended':u.activated?'Active':'Unactivated'}</span></td><td>${kes(u.balance)}</td><td><button class="btn sm" onclick="inspectMember(${u.id})">Inspect</button></td></tr>`).join('')}</table></div>`:''}
+  ${mDet}
+ </div><br>
+
+ ${(D.aFraud.byIp.length||D.aFraud.byDev.length)?`<div class="card wide" style="border-color:#fda4af"><h2>🚨 Fraud Checks (Multi-Account Flags)</h2>
+  ${D.aFraud.byDev.length?`<p style="font-size:13px;font-weight:700;margin:6px 0">Same device (${D.aFraud.byDev.length} group${D.aFraud.byDev.length===1?'':'s'}):</p><table><tr><th>Device ID</th><th>Accounts</th><th>Usernames</th></tr>${D.aFraud.byDev.map(g=>`<tr><td><small>${esc(g.device_id)}</small></td><td><span class="pill r">${g.count}</span></td><td>${g.usernames.map((u,i)=>`<a class="lnk" onclick="inspectMember(${g.ids[i]})">@${esc(u)}</a>`).join(', ')}</td></tr>`).join('')}</table>`:''}
+  ${D.aFraud.byIp.length?`<p style="font-size:13px;font-weight:700;margin:10px 0 6px">Same IP address (${D.aFraud.byIp.length} group${D.aFraud.byIp.length===1?'':'s'}):</p><table><tr><th>IP Address</th><th>Accounts</th><th>Usernames</th></tr>${D.aFraud.byIp.map(g=>`<tr><td><small>${esc(g.ip)}</small></td><td><span class="pill r">${g.count}</span></td><td>${g.usernames.map((u,i)=>`<a class="lnk" onclick="inspectMember(${g.ids[i]})">@${esc(u)}</a>`).join(', ')}</td></tr>`).join('')}</table>`:''}
+ </div><br>`:''}
+
+ ${annCard()}${staffCard()}<br><div class="card wide"><h2>Pending submissions</h2>${D.aSubs.length?`<table><tr><th>Member</th><th>Task</th><th>Answer</th><th></th></tr>${D.aSubs.map(s=>`<tr><td>${esc(s.name)}${s.boost?' ⚡':''}<br><small>${esc(s.email)}</small></td><td>${esc(s.title)}<br>${kes(s.reward)}</td><td style="max-width:240px">${esc(s.answer)}</td><td style="white-space:nowrap"><button class="btn sm" onclick="adm('submissions/${s.id}/approve')">Approve</button> <button class="btn sm" style="background:#e11d48" onclick="admReject('submissions/${s.id}/reject')">Reject</button></td></tr>`).join('')}</table>`:empty('Nothing to review.')}</div><br>
+ <div class="card wide"><h2>Pending withdrawals</h2>${D.aWd.length?`<table><tr><th>Member</th><th>Amount</th><th>M-Pesa</th><th>Flags</th><th></th></tr>${D.aWd.map(w=>`<tr><td>${esc(w.name)}${w.boost?' ⚡':''}<br><small>@${esc(w.email||'')}</small></td><td>${kes(w.amount)}<br><small>${WNAMES[w.wallet||'main']} wallet</small></td><td>${esc(w.phone)}</td><td>${w.fraud_flag?`<span class="pill r">⚠️ ${esc(w.fraud_flag)}</span>`:'<span class="pill a">OK</span>'}</td><td style="white-space:nowrap"><button class="btn sm" onclick="adm('withdrawals/${w.id}/paid')">Mark paid</button> <button class="btn sm" style="background:#e11d48" onclick="adm('withdrawals/${w.id}/reject')">Reject</button></td></tr>`).join('')}</table>`:empty('No pending withdrawals.')}<p style="color:var(--mute);font-size:13px;margin-top:10px">Send the money by M-Pesa first, then tap Mark paid.</p></div><br>
+ ${(me.payMode==='paybill'||D.aMp.length)?`<div class="card wide"><h2>Paybill payments to confirm</h2>${D.aMp.length?`<table><tr><th>Member</th><th>For</th><th>Amount / code</th><th></th></tr>${D.aMp.map(m=>`<tr><td>${esc(m.name)}<br><small>${esc(m.email)}</small></td><td>${m.purpose==='package'?esc(m.package)+' package':m.purpose==='video'?'Video: '+esc(m.video||''):m.purpose==='boost'?'Taskora Boost':'Account activation'}</td><td>${kes(m.amount)}<br><small>${esc(m.code)}</small></td><td style="white-space:nowrap"><button class="btn sm" onclick="adm('manual-payments/${m.id}/approve')">Confirm</button> <button class="btn sm" style="background:#e11d48" onclick="adm('manual-payments/${m.id}/reject')">Reject</button></td></tr>`).join('')}</table>`:empty('No payments waiting.')}<p style="color:var(--mute);font-size:13px;margin-top:10px">Find each code in your bank statement or M-Pesa SMS and check the amount before you confirm.</p></div><br>`:''}
+ <div class="card wide"><h2>Survey responses</h2>${D.aSv.length?`<table><tr><th>Member</th><th>Survey</th><th>Answers</th><th></th></tr>${D.aSv.map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.email)}</small></td><td>${esc(r.title)}<br>${kes(r.reward)}</td><td style="max-width:260px">${r.questions.map((q,i)=>`<small>${esc(q.q)}</small><br>${esc((r.answers||[])[i])}`).join('<br>')}</td><td style="white-space:nowrap"><button class="btn sm" onclick="adm('survey-responses/${r.id}/approve')">Approve</button> <button class="btn sm" style="background:#e11d48" onclick="admReject('survey-responses/${r.id}/reject')">Reject</button></td></tr>`).join('')}</table>`:empty('No survey responses to review.')}</div><br>
+ <div class="card"><h2>Add a survey</h2><p style="color:var(--mute);font-size:13px;margin-bottom:10px">Only add surveys a client has paid for. The reward must be less than what the client pays you per response. Write one question per line. For multiple choice add a | and the options separated by commas, for example: Which brand do you use? | HP, Dell, Lenovo</p><div class="f"><label>Title<input id="st"></label><label>Description<input id="sd"></label><label>Reward per survey (KES)<input id="sr" type="number" min="1" value="10"></label><label>Questions<textarea id="sq" rows="5"></textarea></label><button class="btn" onclick="addSurvey()">Add survey</button></div></div><br>
+ <div class="card wide"><h2>Members waiting to activate</h2>${D.aUsers.length?`<table><tr><th>Member</th><th>Phone</th><th></th></tr>${D.aUsers.map(u=>`<tr><td>${esc(u.name)}<br><small>${esc(u.email)}</small></td><td>${esc(u.phone||'')}</td><td><button class="btn sm" onclick="adm('users/${u.id}/activate')">Activate</button></td></tr>`).join('')}</table>`:empty('Everyone has activated.')}<p style="color:var(--mute);font-size:13px;margin-top:10px">Use Activate only if a member paid you another way.</p></div><br>
+ <div class="card wide"><h2>Video proofs</h2>${D.aClaims.length?`<table><tr><th>Member</th><th>Video</th><th>Comment / channel</th><th></th></tr>${D.aClaims.map(c=>`<tr><td>${esc(c.name)}<br><small>${esc(c.email)}</small></td><td><a style="color:var(--g)" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${esc(c.youtube_id)}">${esc(c.title)}</a><br>${kes(c.reward)}</td><td style="max-width:240px">${esc(c.comment)}<br><small>${esc(c.channel)}</small></td><td style="white-space:nowrap"><button class="btn sm" onclick="adm('claims/${c.id}/approve')">Approve</button> <button class="btn sm" style="background:#e11d48" onclick="admReject('claims/${c.id}/reject')">Reject</button></td></tr>`).join('')}</table>`:empty('No video proofs to review.')}<p style="color:var(--mute);font-size:13px;margin-top:10px">Open the video, find the comment, and check the member liked it before approving.</p></div><br>
+ <div class="card"><h2>Add a YouTube video</h2><p style="color:var(--mute);font-size:13px;margin-bottom:10px">Only add videos a client has paid for. What the client pays must cover the reward you give out.</p><div class="f"><label>Title<input id="vt"></label><label>YouTube link<input id="vu" placeholder="https://youtu.be/..."></label><label>Reward (KES)<input id="vr" type="number" min="1" value="50"></label><label>Unlock fee (KES)<input id="vf" type="number" min="0" value="25"></label><label>Video length (seconds)<input id="vd" type="number" min="10" value="165"></label><label>Slots (how many members the client paid for)<input id="vs" type="number" min="1" value="20"></label><button class="btn" onclick="addVideo()">Add video</button></div></div><br>
+ <div class="card wide"><h2>Live tasks</h2>${D.aTasks.length?`<table><tr><th>Task</th><th>Reward</th><th></th></tr>${D.aTasks.map(t=>`<tr><td>${esc(t.icon)} ${esc(t.title)}<br><small>${(CATS[t.category]||CATS.forex).t}</small></td><td>${kes(t.reward)}</td><td><button class="btn sm" style="background:#e11d48" onclick="if(confirm('Remove this task? Members will no longer see it.'))adm('tasks/${t.id}/remove')">Remove</button></td></tr>`).join('')}</table>`:empty('No tasks yet. Add one below.')}</div><br>
+ <div class="card"><h2>Add a task</h2><div class="f"><label>Title<input id="nt"></label><label>Description<input id="nd"></label><label>Reward (KES)<input id="nr" type="number" min="1"></label><label>Minutes<input id="nm" type="number" min="1" value="10"></label><label>Icon (an emoji, optional)<input id="ni" maxlength="4" placeholder="💻"></label><label>Category (decides which wallet is paid)<select id="nc"><option value="forex">Forex Trading (Main wallet)</option><option value="ai">AI Training</option><option value="hotel">Hotel Reviews</option></select></label><label style="display:flex;gap:10px;align-items:center"><input id="nb" type="checkbox" style="width:20px;height:20px;flex:none">Only for Boost members</label><button class="btn" onclick="addTask()">Add task</button></div></div><br>
+ <div class="card wide"><h2>📜 Admin Audit Log</h2>${D.aAudit.length?`<table><tr><th>Admin</th><th>Action</th><th>Details</th><th>When</th></tr>${D.aAudit.map(a=>`<tr><td><b>${esc(a.admin)}</b></td><td>${esc(a.action)}</td><td>${esc(a.detail||'')}</td><td style="color:var(--mute)">${ago(a.created_at)}</td></tr>`).join('')}</table>`:empty('No admin actions recorded yet.')}</div>`}
+};
+
+let raf=0,rend=null;
+function stop3D(){cancelAnimationFrame(raf);raf=0;if(rend){rend.dispose();rend=null}}
+function loadThree(){return window.THREE?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function init3D(){
+ const el=$('stage');if(!el)return;
+ try{await loadThree()}catch(e){el.innerHTML='<p style="color:#fff;padding:20px">Couldn’t load the 3D view. Check your connection and try again.</p>';return}
+ if($('stage')!==el||view!=='premium')return;
+ const W=el.clientWidth,H=el.clientHeight;
+ try{rend=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){el.innerHTML='<p style="color:#fff;padding:20px">3D isn’t supported on this device.</p>';return}
+ rend.setSize(W,H);rend.setPixelRatio(Math.min(devicePixelRatio||1,2));el.appendChild(rend.domElement);
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,W/H,0.1,100);cam.position.set(5,3,8);cam.lookAt(0,0,0);
+ scene.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(4,6,5);scene.add(dl);
+ const M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+ const silver=M(0xd9dee3,.5,.45),dark=M(0x14181d,.3,.6),blade=M(0x2b3138,.2,.7),green=new THREE.MeshBasicMaterial({color:0x22c55e});
+ const box=(w,h,d,m,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);return b};
+ const g=new THREE.Group();scene.add(g);
+ g.add(box(2.4,2.6,3,silver,0,0,0));
+ g.add(box(2.5,.12,3.1,silver,0,1.36,0));
+ g.add(box(2.4,2.6,.5,dark,0,0,1.75));
+ g.add(box(.5,.1,.04,green,.7,-1.15,-1.52));
+ g.add(box(.35,.3,.12,dark,-.6,-1,-1.55));g.add(box(.35,.3,.12,dark,.2,-1,-1.55));
+ const spins=[];
+ function fan(r,x,y,z,flip){
+  const f=new THREE.Group(),sp=new THREE.Group();
+  f.add(new THREE.Mesh(new THREE.TorusGeometry(r,r*.09,8,32),dark));
+  for(let i=0;i<7;i++){const p=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(r*.22,r*.8,r*.03),blade);b.position.y=r*.45;b.rotation.y=.5;p.rotation.z=i*Math.PI*2/7;p.add(b);sp.add(p)}
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(r*.2,r*.2,r*.1,16),dark);hub.rotation.x=Math.PI/2;sp.add(hub);f.add(sp);
+  [.4,.7].forEach(k=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r*k,r*.015,6,32),silver);t.position.z=r*.12;f.add(t)});
+  for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(r*2,r*.02,r*.02),silver);b.rotation.z=i*Math.PI/4;b.position.z=r*.12;f.add(b)}
+  f.position.set(x,y,z);if(flip)f.rotation.y=Math.PI;g.add(f);spins.push(sp);
+ }
+ fan(.55,0,.65,2.02);fan(.55,0,-.65,2.02);
+ fan(.32,0,.8,-1.52,true);fan(.32,0,0,-1.52,true);fan(.32,0,-.8,-1.52,true);
+ g.rotation.y=-.6;
+ let drag=false,lx=0;
+ el.onpointerdown=e=>{drag=true;lx=e.clientX};
+ window.onpointerup=()=>{drag=false};
+ el.onpointermove=e=>{if(drag){g.rotation.y+=(e.clientX-lx)*.01;lx=e.clientX}};
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ (function loop(t){
+  raf=requestAnimationFrame(loop);
+  if(!drag&&!reduce)g.rotation.y+=.004;
+  if(!reduce)spins.forEach(s=>s.rotation.z-=.25);
+  g.position.y=Math.sin(t/900)*.08;
+  rend.render(scene,cam);
+ })(0);
+}
+const fmtT=s=>Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function unlockAsk(id){
+ const v=D.vids.find(x=>x.id==id);if(!v)return;
+ if(me.payMode==='paybill')return paybillModal('Unlock this video',v.unlockFee,{purpose:'video',videoId:v.id},'The fee is not refunded. Once it is confirmed, the video unlocks on this page and you can open it from there.');
+ showOv(`<div class="card"><h2>Unlock this video?</h2><p style="line-height:1.7;margin-bottom:12px">You pay <b>${kes(v.unlockFee)}</b> from your M-Pesa. It is <b>not refunded</b>. After paying, YouTube opens. Watch the whole video, like it and leave a real comment, then come back and submit your comment. You earn <b>${kes(v.reward)}</b> once it is approved.</p><div class="f"><label>M-Pesa number<input id="vp" inputmode="tel" value="${esc(me.phone||'')}" placeholder="07xxxxxxxx"></label><button id="vpb" class="pay" onclick="payVideo(${v.id})">Pay ${kes(v.unlockFee)}</button><p id="vpm" style="line-height:1.6"></p><button class="btn" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Cancel</button></div></div>`);
+}
+async function payVideo(id){
+ const b=$('vpb'),lab=b.textContent,say=t=>{const e=$('vpm');if(e)e.textContent=t},reset=()=>{b.disabled=false;b.textContent=lab};
+ const done=async()=>{
+  hideOv();await refresh();render();
+  const v=D.vids.find(x=>x.id==id);
+  if(v&&v.youtubeId){toast('Opening YouTube…');location.hash='videos';setTimeout(()=>{location.href='https://www.youtube.com/watch?v='+v.youtubeId},500)}
+ };
+ b.disabled=true;b.textContent='Sending request…';say('');
+ try{
+  const r=await api('/videos/'+id+'/pay',{body:{phone:$('vp').value.trim()}});
+  if(r.unlocked){await done();return}
+  say('📲 Check your phone and enter your M-Pesa PIN. Waiting for confirmation…');
+  let n=0;clearInterval(pollP);
+  pollP=setInterval(async()=>{
+   n++;
+   try{
+    const st=await api('/videos/'+id+'/status');
+    if(st.unlocked){clearInterval(pollP);await done();return}
+    if(st.status==='Failed'){clearInterval(pollP);say(st.message);reset();return}
+   }catch(e){}
+   if(n>=40){clearInterval(pollP);say('We haven’t received the payment yet. If you paid, wait a minute and refresh, or contact support.');reset()}
+  },3000);
+ }catch(e){say(e.message);reset()}
+}
+function proofAsk(id){
+ showOv(`<div class="card"><h2>Submit your proof</h2><p style="color:var(--mute);margin-bottom:12px;font-size:14px">Paste the comment you posted. We check that it is on the video and that you liked it.</p><div class="f"><label>Your comment<textarea id="pc" rows="3"></textarea></label><label>Your YouTube channel name<input id="pn"></label><button class="btn" onclick="sendProof(${id})">Submit proof</button><button class="btn" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Cancel</button></div></div>`);
+}
+async function sendProof(id){
+ try{await api('/videos/'+id+'/proof',{body:{comment:$('pc').value,channel:$('pn').value}});hideOv();toast('Proof sent – under review');await refresh();render()}catch(e){toast(e.message)}
+}
+async function addVideo(){
+ try{await api('/admin/videos',{body:{title:$('vt').value,url:$('vu').value,reward:+$('vr').value,unlockFee:+$('vf').value,duration:+$('vd').value,slots:+$('vs').value}});toast('Video added');await refresh();render()}catch(e){toast(e.message)}
+}
+const videoCard=v=>{
+ const un=v.status!=='Locked',yb='display:block;text-align:center;text-decoration:none;margin-bottom:8px;width:100%';
+ const thumb=un?`<img src="https://img.youtube.com/vi/${esc(v.youtubeId)}/hqdefault.jpg" alt="" style="width:100%;height:100%;object-fit:cover">`:'<span style="font-size:40px">🔒</span>';
+ let act;
+ if(v.status==='Locked')act=pendingFor({purpose:'video',videoId:v.id})?'<span class="pill p">Payment being confirmed</span>':v.slotsLeft===0?'<span class="pill p">Full</span>':`<button class="btn" style="width:100%;background:#fbbf24;color:#111" onclick="unlockAsk(${v.id})">Unlock for ${kes(v.unlockFee)}</button>`;
+ else if(v.status==='Unlocked')act=`<a class="btn" style="${yb}" href="https://www.youtube.com/watch?v=${esc(v.youtubeId)}">▶ Open video on YouTube</a><button class="btn" style="width:100%;background:#fbbf24;color:#111" onclick="proofAsk(${v.id})">I liked and commented – submit proof</button>${v.waitLeft>0?`<p style="color:var(--mute);font-size:13px;margin-top:8px">Watch time left: ${fmtT(v.waitLeft)} (as of when this page loaded)</p>`:''}`;
+ else act=`<span class="pill ${pc(v.status)}">${v.status==='Pending'?'Under review':v.status==='Approved'?'Reward received ✓':v.status}</span>`;
+ return `<div class="card" style="margin-bottom:14px;padding:0;overflow:hidden"><div style="aspect-ratio:16/9;background:#000;display:grid;place-items:center">${thumb}</div><div style="padding:14px"><b>${esc(v.title)}</b><div style="display:flex;gap:10px;margin:10px 0"><div class="card" style="flex:1;padding:10px"><small style="color:var(--mute)">Reward</small><br><b>${kes(v.reward)}</b></div><div class="card" style="flex:1;padding:10px"><small style="color:var(--mute)">Duration</small><br><b>${fmtT(v.duration)}</b></div>${v.slotsLeft!=null&&v.status==='Locked'?`<div class="card" style="flex:1;padding:10px"><small style="color:var(--mute)">Slots left</small><br><b>${v.slotsLeft}</b></div>`:''}</div>${act}</div></div>`;
+};
+let pollT=null,pollP=null;
+const setPay=t=>{const e=$('payMsg');if(e)e.textContent=t};
+async function payActivation(){
+ const b=$('apb'),reset=()=>{b.disabled=false;b.textContent='Pay Activation Fee'};
+ b.disabled=true;b.textContent='Sending request…';setPay('');
+ try{
+  await api('/activation/pay',{body:{phone:$('ap').value.trim()}});
+  setPay('📲 Check your phone and enter your M-Pesa PIN to finish. Waiting for confirmation…');
+  let n=0;clearInterval(pollT);
+  pollT=setInterval(async()=>{
+   n++;
+   try{
+    const st=await api('/activation/status');
+    if(st.activated){clearInterval(pollT);await refresh();toast('Account activated 🎉');go('dashboard');setTimeout(showSpin,700);return}
+    if(st.status==='Failed'){clearInterval(pollT);setPay(st.message);reset();return}
+   }catch(e){}
+   if(n>=40){clearInterval(pollT);setPay('We haven’t received the payment yet. If you paid, wait a minute and refresh, or contact support.');reset()}
+  },3000);
+ }catch(e){setPay(e.message);reset()}
+}
+function buyAsk(name){
+ const p=D.sv.packages.find(x=>x.name===name);if(!p)return;
+ if(me.payMode==='paybill')return paybillModal(p.name+' package',p.price,{purpose:'package',package:p.name},'The price buys access only. It does not guarantee any earnings.');
+ showOv(`<div class="card"><h2>${esc(p.name)} package</h2><p style="color:var(--mute);line-height:1.7;margin-bottom:12px">You pay <b>${kes(p.price)}</b> once for ${D.sv.days} days of access to up to ${p.daily} surveys a day. The price buys access only. It does not guarantee any earnings.</p><div class="f"><label>M-Pesa number<input id="pp" inputmode="tel" value="${esc(me.phone||'')}" placeholder="07xxxxxxxx"></label><button id="ppb" class="pay" onclick="payPackage('${esc(p.name)}')">Pay ${kes(p.price)}</button><p id="ppm" style="line-height:1.6"></p><button class="btn" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Close</button></div></div>`);
+}
+async function payPackage(name){
+ const b=$('ppb'),lab=b.textContent,say=t=>{const e=$('ppm');if(e)e.textContent=t},reset=()=>{b.disabled=false;b.textContent=lab};
+ b.disabled=true;b.textContent='Sending request…';say('');
+ try{
+  await api('/packages/buy',{body:{package:name,phone:$('pp').value.trim()}});
+  say('📲 Check your phone and enter your M-Pesa PIN. Waiting for confirmation…');
+  let n=0;clearInterval(pollP);
+  pollP=setInterval(async()=>{
+   n++;
+   try{
+    const st=await api('/packages/status');
+    if(st.active){clearInterval(pollP);hideOv();await refresh();render();toast('Package active 🎉');return}
+    if(st.status==='Failed'){clearInterval(pollP);say(st.message);reset();return}
+   }catch(e){}
+   if(n>=40){clearInterval(pollP);say('We haven’t received the payment yet. If you paid, wait a minute and refresh, or contact support.');reset()}
+  },3000);
+ }catch(e){say(e.message);reset()}
+}
+function boostAsk(){
+ if(me.payMode==='paybill')return paybillModal('Taskora Boost',me.boostPrice,{purpose:'boost'},'Boost is not refunded. It starts for '+me.boostDays+' days once your payment is confirmed. It does not guarantee any earnings.');
+ showOv(`<div class="card"><h2>Taskora Boost</h2><p style="color:var(--mute);line-height:1.7;margin-bottom:12px">You pay <b>${kes(me.boostPrice)}</b> once for ${me.boostDays} days of Boost. It is <b>not refunded</b> and does not guarantee any earnings.</p><div class="f"><label>M-Pesa number<input id="bp" inputmode="tel" value="${esc(me.phone||'')}" placeholder="07xxxxxxxx"></label><button id="bpb" class="pay" onclick="payBoost()">Pay ${kes(me.boostPrice)}</button><p id="bpm" style="line-height:1.6"></p><button class="btn" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Close</button></div></div>`);
+}
+async function payBoost(){
+ const b=$('bpb'),lab=b.textContent,say=t=>{const e=$('bpm');if(e)e.textContent=t},reset=()=>{b.disabled=false;b.textContent=lab};
+ b.disabled=true;b.textContent='Sending request…';say('');
+ try{
+  await api('/boost/buy',{body:{phone:$('bp').value.trim()}});
+  say('📲 Check your phone and enter your M-Pesa PIN. Waiting for confirmation…');
+  let n=0;clearInterval(pollP);
+  pollP=setInterval(async()=>{
+   n++;
+   try{
+    const st=await api('/boost/status');
+    if(st.active){clearInterval(pollP);hideOv();await refresh();render();toast('Boost active 🚀');return}
+    if(st.status==='Failed'){clearInterval(pollP);say(st.message);reset();return}
+   }catch(e){}
+   if(n>=40){clearInterval(pollP);say('We haven’t received the payment yet. If you paid, wait a minute and refresh, or contact support.');reset()}
+  },3000);
+ }catch(e){say(e.message);reset()}
+}
+async function openSurvey(id){
+ try{
+  const s=await api('/surveys/'+id);
+  showOv(`<div class="card"><h2>${esc(s.title)}</h2><p style="color:var(--mute);margin-bottom:12px">${esc(s.description)}</p><div class="f">${s.questions.map((q,i)=>`<label>${i+1}. ${esc(q.q)}${q.options&&q.options.length?`<select class="sa"><option value="">Choose…</option>${q.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<textarea class="sa" rows="2"></textarea>`}</label>`).join('')}<button class="btn" onclick="sendSurvey(${s.id})">Submit for ${kes(s.reward)}</button><button class="btn" style="background:var(--line);color:var(--ink)" onclick="hideOv()">Cancel</button></div></div>`);
+ }catch(e){toast(e.message)}
+}
+async function sendSurvey(id){
+ const a=[...document.querySelectorAll('#ov .sa')].map(e=>e.value.trim());
+ if(a.some(x=>!x))return toast('Please answer every question');
+ try{await api('/surveys/'+id+'/submit',{body:{answers:a}});hideOv();toast('Submitted – under review');await refresh();render()}catch(e){toast(e.message)}
+}
+async function addSurvey(){
+ const qs=$('sq').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|');return{q:p[0].trim(),options:p[1]?p[1].split(',').map(x=>x.trim()).filter(Boolean):[]}});
+ try{await api('/admin/surveys',{body:{title:$('st').value,description:$('sd').value,reward:+$('sr').value,questions:qs}});toast('Survey added');await refresh();render()}catch(e){toast(e.message)}
+}
+async function verifyOtp(){
+ try{await api('/otp/verify',{body:{code:$('otp').value.trim()}});await refresh();toast('Phone verified ✓');go('dashboard')}catch(e){toast(e.message)}
+}
+async function resendOtp(){
+ const b=$('rsb');b.disabled=true;
+ try{await api('/otp/resend',{method:'POST'});toast('Code sent');let n=60;const t=setInterval(()=>{if(!$('rsb')||--n<=0){clearInterval(t);if($('rsb')){$('rsb').disabled=false;$('rsb').textContent='Resend code'}return}$('rsb').textContent='Resend code ('+n+'s)'},1000)}
+ catch(e){toast(e.message);b.disabled=false}
+}
+function showForgot(){
+ showOv(`<div class="card"><h2>Reset password</h2><div class="f"><label>Phone number<input id="fp" inputmode="tel" placeholder="07xxxxxxxx"></label><button class="btn" onclick="sendReset()">Send code</button><button class="btn" style="background:var(--line);color:var(--ink)" onclick="showAuth('login')">Back</button></div></div>`);
+}
+async function sendReset(){
+ const ph=$('fp').value.trim();
+ try{await api('/auth/forgot',{body:{phone:ph}});
+  showOv(`<div class="card"><h2>Reset password</h2><p style="color:var(--mute);margin-bottom:12px">If that number is registered, we sent a code by SMS.</p><div class="f"><input type="hidden" id="fp2" value="${esc(ph)}"><label>Code<input id="fc" inputmode="numeric" maxlength="6"></label><label>New password (8+ characters)<input id="fn" type="password" autocomplete="new-password"></label><button class="btn" onclick="doReset()">Change password</button></div></div>`);
+ }catch(e){toast(e.message)}
+}
+async function doReset(){
+ try{await api('/auth/reset',{body:{phone:$('fp2').value,code:$('fc').value.trim(),password:$('fn').value}});toast('Password changed. Please log in.');showAuth('login')}catch(e){toast(e.message)}
+}
+function showSpin(){go('wheel')} // the free spin and every Spin button now open the in-app Lucky Wheel
+
+const LEGAL_DATE='5 December 2026';
+const LEGAL={
+terms:{t:'Terms of Service',h:`
+<h3>1. About Taskora</h3><p>Taskora is a platform where members complete tasks, surveys and video activities posted by clients, and receive a reward for work we approve. By creating an account you agree to these Terms.</p>
+<h3>2. Eligibility and your account</h3><ul><li>You must be 18 or older and live in a country where the service is available.</li><li>Give true information. Use your own M-Pesa number.</li><li>One person may have one account. Keep your password private; you are responsible for activity on your account.</li></ul>
+<h3>3. No guaranteed earnings</h3><p>Rewards are paid only for tasks, surveys and videos that are available and that we approve. Tasks depend on work posted by clients and may not always be available. Taskora does not promise any income, and it does not pay interest or returns on any money you pay.</p>
+<h3>4. Fees</h3><ul><li><b>Activation fee:</b> a one-time fee that gives you access to the platform. It is not a deposit and does not earn returns.</li><li><b>Survey packages:</b> the price buys access to surveys for the period shown. It does not buy or guarantee earnings.</li><li><b>Video unlock fees:</b> paid to unlock a video task. Unless the law requires otherwise, these fees are not refunded, including if your proof is rejected.</li><li><b>Boost:</b> a paid upgrade for the period shown. It gives faster reviews, access to Boost-only tasks, a higher referral bonus and earlier payment of withdrawals. It is not an investment, pays no returns and does not guarantee any earnings. Boost fees are not refunded.</li></ul><p>The amount is shown before you pay. If you paid but did not receive access, contact support with your M-Pesa code.</p>
+<h3>5. Review of your work</h3><p>We review submissions before paying. We may reject work that is copied, fake, automated, rushed, or does not follow the task instructions. Approved rewards are added to the matching wallet.</p>
+<h3>6. Wallets and withdrawals</h3><ul><li>You can withdraw to M-Pesa once a wallet has at least the minimum amount shown in the app.</li><li>Withdrawals to other wallets may require your Main wallet to reach a set percentage of the minimum withdrawal. The rule currently in force is shown on the Wallet and Withdrawals pages.</li><li>Withdrawals are reviewed and paid manually, usually within the time shown on the Help &amp; Support page. They may take longer on weekends and public holidays.</li><li>We may delay or refuse a withdrawal while we investigate suspected fraud or a payment error.</li></ul>
+<h3>7. Referrals</h3><p>You may invite friends with your link. A referral bonus is paid once per friend, after that friend activates their account. Bonuses are not paid for fake, duplicate or self-referred accounts. Weekly bonuses are paid only if the target shown in the app is reached in that week.</p>
+<h3>8. What you must not do</h3><ul><li>Create several accounts, or use someone else's details.</li><li>Post fake comments, fake likes, or false answers; use bots or scripts.</li><li>Try to hack, overload or misuse the platform, or exploit mistakes in it.</li><li>Mislead people about how Taskora works or promise them guaranteed income.</li></ul><p>If you break these rules we may reject work, remove rewards that were obtained unfairly, suspend or close your account, and cancel any unpaid balance linked to the breach.</p>
+<h3>Lucky Wheel (stake game)</h3><ul><li>You must be 18 or older. The Lucky Wheel is only available when it shows a Betting Control and Licensing Board licence number on its page.</li><li>You pay your stake by M-Pesa for each spin. Winnings are added to your Main wallet. You can lose your whole stake. Winnings are not guaranteed, and the chances and the share of stakes paid back are shown on the page before you play.</li><li>Results are chosen by our server at random. We do not offer refunds on a spin once it is played.</li><li>A daily loss limit applies. You can pause the game for yourself for 7, 30, 90 or 180 days, and we cannot undo that early.</li><li>Gambling can harm you. Only stake money you can afford to lose.</li></ul><h3>9. Our responsibility</h3><p>We work to keep the service available but cannot promise it will never be interrupted. To the extent the law allows, Taskora is not liable for indirect losses, for losses caused by wrong M-Pesa numbers you entered, or by problems with M-Pesa, networks or YouTube.</p>
+<h3>10. Changes and ending your account</h3><p>We may update these Terms. If the changes are important we will tell you in the app, and by continuing to use Taskora you accept them. You may stop using Taskora at any time; contact support to close your account.</p>
+<h3>11. Complaints and contact</h3><p>Contact us first at ${SUPPORT_EMAIL} or through Help &amp; Support and we will try to resolve it. These Terms are governed by the laws of Kenya.</p>
+<p><i>Last updated: ${LEGAL_DATE}</i></p>`},
+privacy:{t:'Privacy Policy',h:`
+<h3>1. Who we are</h3><p>Taskora is the controller of the personal data described here. Contact: ${SUPPORT_EMAIL}.</p>
+<h3>2. What we collect</h3><ul><li><b>Account details:</b> name, username, phone number, password (stored only in scrambled form).</li><li><b>Activity:</b> tasks, survey answers, video proofs (comment and channel name), referrals, wallet balances and transactions.</li><li><b>Payments:</b> M-Pesa number, amounts, confirmation codes and receipt numbers. We do not see your M-Pesa PIN.</li><li><b>Technical data:</b> limited data such as your device, browser and IP address, used for security and to prevent abuse.</li><li><b>Consent:</b> the date and version of the Terms you accepted.</li></ul>
+<h3>3. Why we use it</h3><ul><li>To create and secure your account, and to verify your phone number by SMS.</li><li>To process activation, package and video payments and to pay your withdrawals.</li><li>To review your work, pay rewards and pay referral bonuses.</li><li>To prevent fraud, fake accounts and abuse.</li><li>To contact you about your account and to meet our legal duties.</li></ul>
+<h3>4. Who we share it with</h3><ul><li>Payment and SMS providers (such as Safaricom M-Pesa and our SMS provider), only as needed to complete payments and send codes.</li><li>Our hosting and database providers, who store data for us.</li><li>Clients who post surveys may receive your survey answers. We do not give them your name, phone or email unless a task clearly says so.</li><li>Authorities, when the law requires.</li></ul><p>We do not sell your personal data.</p>
+<h3>5. How long we keep it</h3><p>We keep your data while your account is active and for as long afterwards as needed to settle payments, resolve disputes and meet legal and accounting duties. After that we delete it or make it anonymous.</p>
+<h3>6. Your rights</h3><p>Under the Kenya Data Protection Act, 2019 you may ask to see, correct or delete your data, object to certain uses, and ask for a copy. Write to ${SUPPORT_EMAIL}. You may also complain to the Office of the Data Protection Commissioner.</p>
+<h3>7. Security</h3><p>We use passwords stored in hashed form, encrypted connections and access controls. No system is perfectly secure, so please keep your password private and log out on shared devices.</p>
+<h3>8. Children</h3><p>Taskora is not for people under 18, and we do not knowingly collect their data.</p>
+<h3>9. Changes</h3><p>We may update this policy and will show the new date below.</p>
+<p><i>Last updated: ${LEGAL_DATE}</i></p>`}
+};
+function showLegal(k){
+ const L=LEGAL[k];if(!L)return;closeLegal();
+ const d=document.createElement('div');d.id='lg';d.className='auth';d.style.cssText='display:grid;z-index:90';
+ d.innerHTML=`<div class="card" style="max-width:640px"><h2>${L.t}</h2><div class="legal">${L.h}</div><button class="btn" onclick="closeLegal()">Close</button></div>`;
+ document.body.appendChild(d);
+}
+function closeLegal(){const d=$('lg');if(d)d.remove()}
+function gate(){ // one-time screens for older members: choose a username, then accept the current Terms
+ if(!me)return;
+ if(me.needUsername)return showOv(`<div class="card"><h2>Choose your username</h2><p style="color:var(--mute);line-height:1.6;margin-bottom:12px">You now log in with a username. Pick one with 3 to 20 letters, numbers or _. You can’t change it later.</p><div class="f"><label>Username<input id="nu" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"></label><p id="nue" style="color:#e11d48"></p><button class="btn" onclick="saveUsername()">Save username</button></div></div>`);
+ if(me.needTerms)return showOv(`<div class="card"><h2>Updated Terms</h2><p style="color:var(--mute);line-height:1.7;margin-bottom:12px">Please read and accept our <a class="lnk" onclick="showLegal('terms')">Terms of Service</a> and <a class="lnk" onclick="showLegal('privacy')">Privacy Policy</a> to keep using Taskora.</p><div class="f"><button class="btn" onclick="acceptTerms()">I agree</button><button class="btn" style="background:var(--line);color:var(--ink)" onclick="logout()">Log out</button></div></div>`);
+}
+async function saveUsername(){
+ try{await api('/me/username',{body:{username:$('nu').value.trim().toLowerCase()}});await refresh();hideOv();render();toast('Username saved ✓');gate()}
+ catch(e){const x=$('nue');if(x)x.textContent=e.message}
+}
+async function acceptTerms(){try{await api('/terms/accept',{method:'POST'});await refresh();hideOv();render();toast('Thank you')}catch(e){toast(e.message)}}
+async function loadReview(){[D.aSubs,D.aClaims,D.aSv]=await Promise.all([api('/admin/submissions'),api('/admin/claims'),api('/admin/survey-responses')])}
+async function admReject(path){
+ const r=prompt('Reason for rejecting (the member will see this). Leave blank for none:');if(r===null)return;
+ try{await api('/admin/'+path,{body:{reason:r}});await refresh();render();toast('Done')}catch(e){toast(e.message)}
+}
+const annBar=()=>me&&me.announcement?`<div class="card" style="margin-bottom:12px;border-left:4px solid var(--gold)">📢 ${esc(me.announcement)}</div>`:'';
+const annCard=()=>`<div class="card" style="margin-bottom:14px"><h2>📢 Announcement</h2><div class="f" style="max-width:none"><label>Shown at the top of every member’s screen. Leave empty to remove it.<textarea id="an_t" rows="2" maxlength="300">${esc(me.announcement||'')}</textarea></label><button class="btn" onclick="saveAnn()">Save announcement</button></div></div>`;
+const staffCard=()=>`<div class="card" style="margin-bottom:14px"><h2>🧑‍💼 Staff</h2><p style="color:var(--mute);font-size:13px;line-height:1.6;margin-bottom:10px">Staff can review task submissions, survey answers and video proofs. They can’t see money, pay withdrawals or change settings. Enter the username of an existing member.</p>${(D.aStaff||[]).map(u=>`<div class="act"><span>@${esc(u.username||u.name)} · ${esc(u.name)}</span><button class="btn sm" style="background:#e11d48" onclick="if(confirm('Remove staff access?'))adm('staff/${u.id}/remove')">Remove</button></div>`).join('')||empty('No staff yet.')}<div class="copy"><input id="st_u" placeholder="Username"><button class="btn" onclick="addStaff()">Add staff</button></div></div>`;
+async function addStaff(){try{await api('/admin/staff/add',{body:{username:$('st_u').value.trim().toLowerCase()}});await refresh();render();toast('Staff added')}catch(e){toast(e.message)}}
+async function saveAnn(){try{await api('/admin/announcement',{body:{text:$('an_t').value}});await refresh();render();toast('Saved')}catch(e){toast(e.message)}}
+const errCard=m=>'<div class="card"><h2>Something went wrong</h2><p style="color:var(--mute);line-height:1.6">'+esc(m)+'</p><button class="btn" onclick="location.reload()">Reload</button></div>';
+addEventListener('error',e=>{const a=$('app');if(a&&(!a.innerHTML.trim()||/class="boot"/.test(a.innerHTML)))a.innerHTML=errCard(e.message)});
+const WNAMES={main:'Main',ai:'AI Training',hotel:'Hotel Reviews',surveys:'Surveys',youtube:'YouTube Views'};
+const CATS={forex:{t:'Forex Trading',i:'📈',w:'main'},ai:{t:'AI Training',i:'🤖',w:'ai'},hotel:{t:'Hotel Reviews',i:'🏨',w:'hotel'}};
+const GODAYA_URL='https://claude.ai/artifact/1hbKAY4UAWVFU9kCRkaqHo';
+const godayaCard=()=>`<div class="card" style="margin-bottom:14px"><div style="display:flex;gap:14px;align-items:center"><div class="thumb">👨‍🍳</div><div class="t"><b>Godaya AI: test the cooking assistant</b><small style="color:var(--mute);line-height:1.6;display:block">Ask it real cooking questions. Check whether each answer is correct, safe and clear, then write your feedback in a task below.</small></div></div><a class="btn" style="display:inline-block;text-decoration:none;margin-top:12px" href="${GODAYA_URL}" target="_blank" rel="noopener">Open Godaya AI</a></div>`;
+const catView=cat=>{const c=CATS[cat],l=D.tasks.filter(k=>(k.category||'forex')===cat);return (cat==='ai'?godayaCard():'')+`<div class="card"><h2>${c.i} ${c.t}</h2><p style="color:var(--mute);font-size:13px;line-height:1.6;margin-bottom:6px">Rewards from these tasks are paid into your ${WNAMES[c.w]} wallet after approval.</p>${l.map(taskRow).join('')||empty('No tasks here right now. New ones appear when clients post them.')}</div>`};
+const walletRows=()=>{const W=me.wallets||{main:me.balance};return Object.keys(WNAMES).map(k=>`<div class="act"><span>${WNAMES[k]}${k==='main'?' <small style="color:var(--mute)">(referrals, spin and trading)</small>':''}</span><b>${kes(W[k]||0)}</b></div>`).join('')};
+const progressBar=()=>{const p=me.mainPct||0,ok=p>=me.unlockPct;return `<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:14px"><b>Main wallet progress</b><b>${p}%</b></div><div class="pbar"><i style="width:${p}%"></i>${me.unlockPct>0?`<u style="left:${me.unlockPct}%"></u>`:''}</div><small style="color:var(--mute);line-height:1.6;display:block;margin-top:6px">${me.unlockPct>0?(ok?'Your other wallets are unlocked for withdrawal.':`Reach ${me.unlockPct}% (${kes(Math.ceil(me.minWithdraw*me.unlockPct/100))}) on your Main wallet to unlock withdrawals from your other wallets. Each activated referral adds ${kes(me.referralBonus)}, and spin and trading rewards count too.`):'Percentage of the minimum withdrawal.'}</small></div>`};
+const pendingFor=ctx=>(me.pendingManual||[]).some(p=>p.purpose===ctx.purpose&&(p.package||'')===(ctx.package||'')&&(p.video_id||0)===(ctx.videoId||0));
+const payHow=amt=>`<ol style="line-height:1.9;margin:8px 0 12px 18px"><li>Open M-Pesa and choose <b>Lipa na M-Pesa → Pay Bill</b></li><li>Business number: <b>${esc(me.paybill.number)}</b></li><li>Account number: <b>${esc(me.paybill.account)}</b></li><li>Amount: <b>${kes(amt)}</b></li><li>Enter your PIN, then type the confirmation code from the M-Pesa SMS below.</li></ol>`;
+let _manualCtx={purpose:'activation'};
+const paybillForm=(amt,ctx)=>{_manualCtx=ctx;return pendingFor(ctx)?`<div class="feebox"><b>✅ Code received</b><p style="color:var(--mute);line-height:1.6;margin-top:6px">We are checking your payment. This can take a little while. Tap the button to check again.</p></div><button class="btn" onclick="refresh().then(render)">Check status</button>`:`${payHow(amt)}<div class="f" style="max-width:none"><label>M-Pesa confirmation code<input id="mc" maxlength="12" autocapitalize="characters" placeholder="e.g. SLK1A2B3C4"></label><button class="pay" onclick="submitManual(_manualCtx)">I have paid</button></div><p id="mcm" style="color:#e11d48;margin-top:10px;line-height:1.5"></p>`};
+const paybillModal=(title,amt,ctx,note)=>showOv(`<div class="card"><h2>${esc(title)}</h2>${paybillForm(amt,ctx)}${note?`<p style="color:var(--mute);font-size:13px;margin-top:10px;line-height:1.6">${esc(note)}</p>`:''}<button class="btn" style="background:var(--line);color:var(--ink);margin-top:12px" onclick="hideOv()">Close</button></div>`);
+async function submitManual(ctx){
+ try{await api('/manual-pay',{body:{...ctx,code:$('mc').value}});hideOv();toast('Code received. We will confirm your payment soon.');await refresh();render()}
+ catch(e){const x=$('mcm');if(x)x.textContent=e.message;toast(e.message)}
+}
+
+function renderBanners(){
+ const b=$('banners');if(!b||!me)return;
+ const list=[];
+ if(me.boost&&me.boostUntil){
+  const hrs=(new Date(me.boostUntil)-Date.now())/3600e3;
+  if(hrs>0&&hrs<=72){
+   const txt=hrs<24?Math.max(1,Math.ceil(hrs))+' hour(s)':Math.ceil(hrs/24)+' day(s)';
+   list.push(`<div class="banner-warn"><span>🚀 <b>Boost expiring soon:</b> Your Taskora Boost expires in <b>${txt}</b>. Renew now to keep priority reviews and higher referral bonuses.</span><button class="btn sm" onclick="go('premium')">Renew Boost</button></div>`);
+  }
+ }
+ if(me.package&&me.packageUntil){
+  const hrs=(new Date(me.packageUntil)-Date.now())/3600e3;
+  if(hrs>0&&hrs<=72){
+   const txt=hrs<24?Math.max(1,Math.ceil(hrs))+' hour(s)':Math.ceil(hrs/24)+' day(s)';
+   list.push(`<div class="banner-warn"><span>📊 <b>Survey package expiring soon:</b> Your <b>${esc(me.package)}</b> package expires in <b>${txt}</b>.</span><button class="btn sm" onclick="go('surveys')">View Packages</button></div>`);
+  }
+ }
+ b.innerHTML=list.join('');
+}
+
+function render(){try{renderInner()}catch(err){console.error(err);const a=$('app');if(a)a.innerHTML=errCard(err&&err.message)}}
+function renderInner(){
+ if(!me)return;
+ const unv=me.verified===false,locked=!me.activated&&!me.isAdmin;
+ if(!V[view])view='dashboard';
+ if(unv&&!['verify','support','settings','faq'].includes(view))view='verify';
+ else if(!unv&&locked&&!['activate','faq','support','settings'].includes(view))view='activate';
+ const tail=[['faq','❓','FAQ'],['support','🎧','Help & Support'],['settings','⚙️','Settings']];
+ const items=unv?[['verify','📱','Verify phone']].concat(tail):locked?[['activate','🔓','Activate Account']].concat(tail):NAV.concat(me.isStaff&&!me.isAdmin?[['review','🧑‍💼','Review Desk']]:[]).concat(me.isAdmin?[['admin','🛡️','Admin']]:[]);
+ $('nav').innerHTML=items.map(n=>`<button class="nav ${n[0]===view?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+ $('usr').innerHTML=`<div class="av">${esc(me.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</div><div class="uname">${esc(me.name)}<br><span class="pro">${me.tier} Member</span></div>`;
+ updateBell();
+ renderBanners();
+ if(!V[view])view='dashboard';
+ stop3D();
+ if(view!=='activate')clearInterval(pollT);
+ $('app').innerHTML=annBar()+V[view]();
+ if(view==='premium')init3D();
+}
+addEventListener('pageshow',e=>{if(e.persisted&&me)refresh().then(render).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&view==='videos')refresh().then(render).catch(()=>{})});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(me&&V[h]&&h!==view)go(h)});
+{const h=location.hash.slice(1);if(V[h])view=h}
+applyTheme();boot();
+</script>
+</body>
+</html>
